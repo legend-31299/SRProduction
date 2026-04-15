@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>SR PRODUCTION (SONGKOK EXCLUSIVE)</title>  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- 1. Tampilan Awal (Welcome Screen) -->
+  <div id="welcome-screen">
+    <div class="welcome-bg-shapes">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="welcome-content-card">
+      <img id="logo-welcome" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Logo SR Production" class="logo-welcome">
+      <h1 id="welcome-title">Selamat Datang di<br>SR PRODUCTION</h1>
+      <p id="welcome-subtitle">Pusat Songkok Exclusive</p>
+      <button class="btn-enter-shop" onclick="masukToko()"><span>MASUK TOKO</span></button>
+    </div>
+  </div>
+
+  <!-- 2. Konten Utama Aplikasi (Awalnya disembunyikan) -->
+  <div id="app-container" style="display: none;">
+    <button class="btn-toggle-sidebar" onclick="toggleSidebar()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <header id="main-header">
+      <button class="theme-toggle-btn" onclick="toggleTheme()" title="Ganti Mode Gelap/Terang">
+        <span id="theme-icon">☀️</span>
+      </button>
+      <div class="header-bg-pattern"></div>
+      <div class="header-content">
+        <h1 id="header-title">SR PRODUCTION (SONGKOK EXCLUSIVE)</h1>
+        <p id="header-subtitle">Belanja mudah & cepat</p>
+      </div>
+    </header>
+
+  <!-- Halaman Beranda (Default) -->
+  <div id="halaman-beranda" style="padding-bottom: 50px;">
+    <!-- Gallery Section -->
+    <div class="section-title">
+        <h2>Koleksi Terpopuler</h2>
+        <div class="divider"></div>
+    </div>
+
+    <div class="gallery-slider-container">
+      <button class="slider-nav-btn prev" onclick="movePopularSlider(-1)">&#10094;</button>
+      <div class="gallery-viewport">
+        <div class="gallery">
+          <div class="gallery-item">
+            <div class="gallery-img-box loading"><div class="img-loading-spinner"></div><img id="img-model-1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Model Songkok 1"></div>
+            <div class="gallery-desc">
+              <h3 id="title-model-1">Songkok Nasional</h3>
+              <p id="desc-model-1">Hitam polos elegan & nyaman.</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-img-box loading"><div class="img-loading-spinner"></div><img id="img-model-2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Model Songkok 2"></div>
+            <div class="gallery-desc">
+              <h3 id="title-model-2">Songkok AC</h3>
+              <p id="desc-model-2">Dilengkapi ventilasi udara.</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-img-box loading"><div class="img-loading-spinner"></div><img id="img-model-3" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Model Songkok 3"></div>
+            <div class="gallery-desc">
+              <h3 id="title-model-3">Songkok Bordir</h3>
+              <p id="desc-model-3">Motif seni tradisional mewah.</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-img-box loading"><div class="img-loading-spinner"></div><img id="img-model-4" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Model Songkok 4"></div>
+            <div class="gallery-desc">
+              <h3 id="title-model-4">Songkok Tinggi</h3>
+              <p id="desc-model-4">Tampil lebih berwibawa.</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-img-box loading"><div class="img-loading-spinner"></div><img id="img-model-5" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Model Songkok 5"></div>
+            <div class="gallery-desc">
+              <h3 id="title-model-5">Songkok Anak</h3>
+              <p id="desc-model-5">Nyaman untuk si kecil.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="slider-nav-btn next" onclick="movePopularSlider(1)">&#10095;</button>
+      <div class="gallery-dots-container"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <div class="hero-content">
+        <h1>Kualitas Terbaik untuk Ibadah Anda</h1>
+        <p>Temukan koleksi songkok eksklusif dengan bahan premium, nyaman dipakai, dan desain elegan yang menyempurnakan penampilan Anda.</p>
+        <button class="btn-hero" onclick="gantiHalaman('pesan')">Belanja Sekarang</button>
+      </div>
+    </div>
+
+    <!-- Keunggulan Section -->
+    <div class="section-title">
+        <h2>Kenapa Memilih Kami?</h2>
+        <div class="divider"></div>
+    </div>
+
+    <div class="features-section">
+        <div class="feature-item">
+            <div class="feature-icon">💎</div>
+            <h3>Kualitas Premium</h3>
+            <p>Dibuat dari bahan bludru pilihan yang halus, tebal, dan tahan air untuk kenyamanan maksimal.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">✂️</div>
+            <h3>Jahitan Rapi</h3>
+            <p>Dikerjakan oleh tangan-tangan terampil berpengalaman puluhan tahun dalam industri songkok.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🎨</div>
+            <h3>Desain Eksklusif</h3>
+            <p>Tersedia berbagai motif bordir dan ukuran custom yang bisa disesuaikan dengan selera Anda.</p>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+        <div class="stat-item">
+            <span class="stat-number" data-target="10000" data-suffix="k+">0</span>
+            <span class="stat-label">Terjual</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" data-target="500" data-suffix="+">0</span>
+            <span class="stat-label">Pelanggan</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" data-target="4.9" data-decimals="1">0</span>
+            <span class="stat-label">Rating</span>
+        </div>
+    </div>
+    
+    <!-- CTA Bottom -->
+    <div class="cta-bottom">
+        <h3>Siap Tampil Lebih Berwibawa?</h3>
+        <p style="margin-bottom: 20px; color: #ccc;">Dapatkan songkok kualitas terbaik sekarang juga.</p>
+        <button class="btn-pesan" onclick="gantiHalaman('pesan')">Lihat Katalog Lengkap</button>
+    </div>
+  </div>
+
+  <div id="halaman-pesan" style="display: none;">
+    <main class="produk">
+    <div class="card skeleton-loading">
+      <div class="product-img-container">
+        <img id="img-prod-standard-1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Kopyah Standard 1" class="product-img" onclick="zoomImage(this.src)">
+        <img id="img-prod-standard-2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Kopyah Standard 2" class="product-img" onclick="zoomImage(this.src)">
+      </div>
+      <h3>Kopyah Standard</h3>
+      <p id="desc-display-standard" class="product-desc">Bahan beludru halus, nyaman dipakai sehari-hari.</p>
+      <div class="product-options">
+        <div class="option-group">
+          <label>Ukuran <span class="size-guide-btn" onclick="showSizeGuide()">Panduan</span></label>
+          <select id="size-standard" onchange="updateSummary('standard')">
+            <option value="1">No. 1</option>
+            <option value="2">No. 2</option>
+            <option value="3">No. 3</option>
+            <option value="4">No. 4</option>
+            <option value="5">No. 5</option>
+            <option value="6">No. 6</option>
+            <option value="7">No. 7</option>
+            <option value="8">No. 8</option>
+            <option value="9">No. 9</option>
+            <option value="10">No. 10</option>
+            <option value="11">No. 11</option>
+            <option value="12">No. 12</option>
+          </select>
+        </div>
+        <div class="option-group">
+          <label>Tinggi</label>
+          <select id="height-standard" onchange="updateSummary('standard')">
+            <option value="8">8 cm</option>
+            <option value="8.5">8.5 cm</option>
+            <option value="9" selected>9 cm</option>
+            <option value="9.5">9.5 cm</option>
+            <option value="10">10 cm</option>
+            <option value="10.5">10.5 cm</option>
+            <option value="11">11 cm</option>
+            <option value="11.5">11.5 cm</option>
+            <option value="12">12 cm</option>
+          </select>
+        </div>
+        <div class="option-group">
+          <label>Jumlah</label>
+          <input type="number" id="qty-standard" value="1" min="1" oninput="updateSummary('standard')">
+        </div>
+      </div>
+
+      <button onclick="tambahUkuran('standard')" class="btn-tambah-ukuran">Tambah Ukuran & Jumlah</button>
+      <h5 id="title-list-ukuran-standard" style="text-align: left; margin: 15px 0 5px 0; display: none;">Detail Pesanan Sementara:</h5>
+      <div id="list-ukuran-standard" class="list-ukuran-container">
+        <!-- Daftar ukuran yang ditambahkan akan muncul di sini -->
+      </div>
+
+      <div class="price-wrapper">
+        <span id="price-coret-standard" class="price-coret">Rp 50.000</span>
+        <span id="price-display-standard">Rp 40.000</span>
+      </div>
+      <div class="cart-action">
+        <span id="summary-standard" class="summary-text">Total: Rp 40.000</span>
+      </div>
+    </div>
+
+    <div class="card skeleton-loading">
+      <div class="product-img-container">
+        <img id="img-prod-premium-1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Kopyah Premium 1" class="product-img" onclick="zoomImage(this.src)">
+        <img id="img-prod-premium-2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Kopyah Premium 2" class="product-img" onclick="zoomImage(this.src)">
+      </div>
+      <h3>Kopyah Premium</h3>
+      <p id="desc-display-premium" class="product-desc">Kualitas terbaik, tahan air dan awet.</p>
+      <div class="product-options">
+        <div class="option-group">
+          <label>Ukuran <span class="size-guide-btn" onclick="showSizeGuide()">Panduan</span></label>
+          <select id="size-premium" onchange="updateSummary('premium')">
+            <option value="1">No. 1</option>
+            <option value="2">No. 2</option>
+            <option value="3">No. 3</option>
+            <option value="4">No. 4</option>
+            <option value="5">No. 5</option>
+            <option value="6">No. 6</option>
+            <option value="7">No. 7</option>
+            <option value="8">No. 8</option>
+            <option value="9">No. 9</option>
+            <option value="10">No. 10</option>
+            <option value="11">No. 11</option>
+            <option value="12">No. 12</option>
+          </select>
+        </div>
+        <div class="option-group">
+          <label>Tinggi</label>
+          <select id="height-premium" onchange="updateSummary('premium')">
+            <option value="8">8 cm</option>
+            <option value="8.5">8.5 cm</option>
+            <option value="9" selected>9 cm</option>
+            <option value="9.5">9.5 cm</option>
+            <option value="10">10 cm</option>
+            <option value="10.5">10.5 cm</option>
+            <option value="11">11 cm</option>
+            <option value="11.5">11.5 cm</option>
+            <option value="12">12 cm</option>
+          </select>
+        </div>
+        <div class="option-group">
+          <label>Jumlah</label>
+          <input type="number" id="qty-premium" value="1" min="1" oninput="updateSummary('premium')">
+        </div>
+      </div>
+
+      <button onclick="tambahUkuran('premium')" class="btn-tambah-ukuran">Tambah Ukuran & Jumlah</button>
+      <h5 id="title-list-ukuran-premium" style="text-align: left; margin: 15px 0 5px 0; display: none;">Detail Pesanan Sementara:</h5>
+      <div id="list-ukuran-premium" class="list-ukuran-container">
+        <!-- Daftar ukuran yang ditambahkan akan muncul di sini -->
+      </div>
+
+      <div class="price-wrapper">
+        <span id="price-coret-premium" class="price-coret">Rp 75.000</span>
+        <span id="price-display-premium">Rp 60.000</span>
+      </div>
+      <div class="cart-action">
+        <span id="summary-premium" class="summary-text">Total: Rp 60.000</span>
+      </div>
+    </div>
+
+    <div class="card skeleton-loading">
+      <div class="product-img-container">
+        <img id="img-prod-exclusive-1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Kopyah Exclusive 1" class="product-img" onclick="zoomImage(this.src)">
+        <img id="img-prod-exclusive-2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Kopyah Exclusive 2" class="product-img" onclick="zoomImage(this.src)">
+      </div>
+      <h3>Kopyah Exclusive</h3>
+      <p id="desc-display-exclusive" class="product-desc">Desain mewah dengan detail bordir emas.</p>
+      <div class="product-options">
+        <div class="option-group">
+          <label>Ukuran <span class="size-guide-btn" onclick="showSizeGuide()">Panduan</span></label>
+          <select id="size-exclusive" onchange="updateSummary('exclusive')">
+            <option value="1">No. 1</option>
+            <option value="2">No. 2</option>
+            <option value="3">No. 3</option>
+            <option value="4">No. 4</option>
+            <option value="5">No. 5</option>
+            <option value="6">No. 6</option>
+            <option value="7">No. 7</option>
+            <option value="8">No. 8</option>
+            <option value="9">No. 9</option>
+            <option value="10">No. 10</option>
+            <option value="11">No. 11</option>
+            <option value="12">No. 12</option>
+          </select>
+        </div>
+        <div class="option-group">
+          <label>Tinggi</label>
+          <select id="height-exclusive" onchange="updateSummary('exclusive')">
+            <option value="8">8 cm</option>
+            <option value="8.5">8.5 cm</option>
+            <option value="9" selected>9 cm</option>
+            <option value="9.5">9.5 cm</option>
+            <option value="10">10 cm</option>
+            <option value="10.5">10.5 cm</option>
+            <option value="11">11 cm</option>
+            <option value="11.5">11.5 cm</option>
+            <option value="12">12 cm</option>
+          </select>
+        </div>
+        <div class="option-group">
+          <label>Jumlah</label>
+          <input type="number" id="qty-exclusive" value="1" min="1" oninput="updateSummary('exclusive')">
+        </div>
+      </div>
+
+      <button onclick="tambahUkuran('exclusive')" class="btn-tambah-ukuran">Tambah Ukuran & Jumlah</button>
+      <h5 id="title-list-ukuran-exclusive" style="text-align: left; margin: 15px 0 5px 0; display: none;">Detail Pesanan Sementara:</h5>
+      <div id="list-ukuran-exclusive" class="list-ukuran-container">
+        <!-- Daftar ukuran yang ditambahkan akan muncul di sini -->
+      </div>
+
+      <div class="price-wrapper">
+        <span id="price-coret-exclusive" class="price-coret">Rp 110.000</span>
+        <span id="price-display-exclusive">Rp 90.000</span>
+      </div>
+      <div class="cart-action">
+        <span id="summary-exclusive" class="summary-text">Total: Rp 90.000</span>
+      </div>
+    </div>
+
+    <div class="card skeleton-loading">
+      <div class="product-img-container">
+        <img id="img-prod-custom-1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Kopyah Custom 1" class="product-img" onclick="zoomImage(this.src)">
+        <img id="img-prod-custom-2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Kopyah Custom 2" class="product-img" onclick="zoomImage(this.src)">
+      </div>
+      <h3>Kopyah Custom</h3>
+      <p id="desc-display-custom" class="product-desc">Bisa request motif dan ukuran sesuai keinginan.</p>
+      <div class="product-options">
+        <div class="option-group">
+          <label>Ukuran <span class="size-guide-btn" onclick="showSizeGuide()">Panduan</span></label>
+          <select id="size-custom" onchange="updateSummary('custom')">
+            <option value="1">No. 1</option>
+            <option value="2">No. 2</option>
+            <option value="3">No. 3</option>
+            <option value="4">No. 4</option>
+            <option value="5">No. 5</option>
+            <option value="6">No. 6</option>
+            <option value="7">No. 7</option>
+            <option value="8">No. 8</option>
+            <option value="9">No. 9</option>
+            <option value="10">No. 10</option>
+            <option value="11">No. 11</option>
+            <option value="12">No. 12</option>
+          </select>
+        </div>
+        <div class="option-group">
+          <label>Tinggi</label>
+          <select id="height-custom" onchange="updateSummary('custom')">
+            <option value="8">8 cm</option>
+            <option value="8.5">8.5 cm</option>
+            <option value="9" selected>9 cm</option>
+            <option value="9.5">9.5 cm</option>
+            <option value="10">10 cm</option>
+            <option value="10.5">10.5 cm</option>
+            <option value="11">11 cm</option>
+            <option value="11.5">11.5 cm</option>
+            <option value="12">12 cm</option>
+          </select>
+        </div>
+        <div class="option-group">
+          <label>Jumlah</label>
+          <input type="number" id="qty-custom" value="1" min="1" oninput="updateSummary('custom')">
+        </div>
+      </div>
+      
+      <!-- Opsi Bordir Khusus Custom -->
+      <div class="product-options">
+        <div class="option-group">
+          <label>Model Bludru</label>
+          <select id="bludru-custom" onchange="updateSummary('custom')">
+            <option value="Bludru Standard">Bludru Standard</option>
+            <option value="Bludru Premium">Bludru Premium</option>
+            <option value="Bludru Exclusive">Bludru Exclusive</option>
+          </select>
+        </div>
+        <div class="option-group">
+          <label>Model Tampuk</label>
+          <select id="tampuk-custom" onchange="updateSummary('custom')">
+            <option value="Tampuk Standard">Tampuk Standard</option>
+            <option value="Tampuk Premium">Tampuk Premium</option>
+            <option value="Tampuk Exclusive">Tampuk Exclusive</option>
+            <option value="Tampuk Full AC">Tampuk Full AC</option>
+          </select>
+        </div>
+      </div>
+      <div class="product-options">
+        <div class="option-group">
+          <label>Bordir</label>
+          <select id="bordir-custom" onchange="toggleUploadBordir(); updateSummary('custom')">
+            <option value="tidak">Tidak</option>
+            <option value="ya">Ya</option>
+          </select>
+        </div>
+      </div>
+      <div id="upload-bordir-container" style="display: none; margin-bottom: 15px; text-align: left;">
+        <label style="font-size: 12px; color: #ccc; display: block; margin-bottom: 5px;">Upload Logo/Gambar:</label>
+        <div style="display: flex; gap: 5px;">
+          <input type="file" id="input-bordir-custom" accept="image/*" style="width: 100%; background: #222; color: #fff; border: 1px solid #444; padding: 5px; border-radius: 4px;">
+          <button onclick="resetInputBordir()" style="background: #b30000; color: white; border: none; padding: 0 10px; border-radius: 4px; cursor: pointer; font-weight: bold;">X</button>
+        </div>
+      </div>
+
+      <button onclick="tambahUkuran('custom')" class="btn-tambah-ukuran">Tambah Ukuran & Jumlah</button>
+      <h5 id="title-list-ukuran-custom" style="text-align: left; margin: 15px 0 5px 0; display: none;">Detail Pesanan Sementara:</h5>
+      <div id="list-ukuran-custom" class="list-ukuran-container">
+        <!-- Daftar ukuran yang ditambahkan akan muncul di sini -->
+      </div>
+
+      <div class="price-wrapper">
+        <span id="price-coret-custom" class="price-coret">Rp 150.000</span>
+        <span id="price-display-custom">Rp 120.000</span>
+      </div>
+      <div class="cart-action">
+        <span id="summary-custom" class="summary-text">Total: Rp 120.000</span>
+      </div>
+    </div>
+    </main>
+
+    <!-- Tombol Pesan Sekarang (Muncul di bawah produk) -->
+    <div id="global-checkout-container" style="display: none; padding: 20px; text-align: center;">
+      <button class="btn-pesan" onclick="collectAndCheckout()">PERIKSA PESANAN (<span id="cart-count">0</span>)</button>
+    </div>
+  </div>
+
+  <!-- Halaman Checkout (Form Nama & Alamat) -->
+  <div id="halaman-checkout" style="display: none; padding: 20px; padding-bottom: 100px;">
+    <h2>📝 Data Pemesan</h2>
+    <input type="text" id="nama" placeholder="Nama Lengkap" class="input-form">
+    <input type="text" id="noHp" placeholder="No. WhatsApp / Telepon" class="input-form">
+    <textarea id="alamat" placeholder="Alamat Lengkap (Jalan, RT/RW, Kota)" class="input-form"></textarea>
+    <textarea id="keterangan" placeholder="Catatan Tambahan (Opsional)" class="input-form"></textarea>
+    <select id="metodePembayaran" class="input-form">
+      <option value="" disabled selected>Pilih Metode Pembayaran</option>
+      <option value="Transfer Bank">Transfer Bank</option>
+      <option value="Cash">Cash</option>
+    </select>
+
+    <h2>🛒 Ringkasan Pesanan</h2>
+    <ul id="cartList" style="list-style: none; padding: 0; margin-bottom: 20px;"></ul>
+    <h3 id="total" style="color: #D4AF37; font-size: 24px;">Total: Rp 0</h3>
+    
+    <button class="checkout" onclick="prosesCheckout()">Checkout</button>
+    <button class="btn-kembali" onclick="gantiHalaman('pesan')">Kembali Belanja</button>
+  </div>
+
+  <!-- Halaman Pembukuan (Awalnya disembunyikan) -->
+  <div id="halaman-pembukuan" style="display: none; padding: 20px;">
+    <h2>📚 Pembukuan</h2>
+    
+    <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center;">
+      <button onclick="bukaSubPembukuan('order')" class="btn-sub-menu">🛒 Order</button>
+      <button onclick="bukaSubPembukuan('gaji')" class="btn-sub-menu">💸 Gaji</button>
+      <button onclick="bukaSubPembukuan('belanja')" class="btn-sub-menu">🛍️ Belanja</button>
+      <button onclick="bukaSubPembukuan('bahan')" class="btn-sub-menu">📦 Database Bahan</button>
+    </div>
+
+    <div id="sub-pembukuan-order">
+      <h3>Riwayat Order</h3>
+      <button onclick="exportOrderCSV()" style="margin-bottom: 10px; background: #28a745; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">Export CSV</button>
+      <input type="text" id="search-order" onkeyup="searchTable('search-order', 'tabel-pembukuan')" placeholder="🔍 Cari Transaksi..." class="input-form" style="margin-bottom: 10px; padding: 10px;">
+      <table>
+        <thead>
+          <tr style="background: #333;">
+            <th>No</th>
+            <th>Waktu</th>
+            <th>Kode</th>
+            <th>Nama</th>
+            <th>No HP</th>
+            <th>Alamat</th>
+            <th>Pesanan</th>
+            <th>Jml</th>
+            <th>Harga</th>
+            <th>Harga Jual</th>
+            <th>Ket</th>
+            <th>Status</th>
+            <th>Pembayaran</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tabel-pembukuan">
+          <!-- Data akan masuk di sini lewat JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <div id="sub-pembukuan-gaji" style="display: none;">
+      <h3>💸 Data Gaji</h3>
+      <div class="card" style="text-align: left; margin-bottom: 20px;">
+        <label>Nama Karyawan:</label>
+        <input type="text" id="input-gaji-nama" class="input-form" placeholder="Contoh: Budi">
+        <label>Kode Pesanan:</label>
+        <select id="input-gaji-kode" class="input-form">
+          <option value="" disabled selected>Pilih Kode Pesanan</option>
+        </select>
+        <label>Jumlah Produksi (pcs):</label>
+        <input type="number" id="input-gaji-jml" class="input-form" placeholder="0">
+        <label>Nominal per pcs (Rp):</label>
+        <input type="number" id="input-gaji-per-pcs" class="input-form" placeholder="0">
+        <button onclick="simpanGaji()" style="background: #D4AF37; color: #000; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; width: 100%;">Simpan Gaji</button>
+      </div>
+      
+      <button onclick="exportGajiCSV()" style="margin-bottom: 10px; background: #28a745; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">Export CSV</button>
+      <input type="text" id="search-gaji" onkeyup="searchTable('search-gaji', 'tabel-gaji')" placeholder="🔍 Cari Data Gaji..." class="input-form" style="margin-bottom: 10px; padding: 10px;">
+      <table>
+        <thead>
+          <tr style="background: #333;">
+            <th>No</th>
+            <th>Waktu</th>
+            <th>Nama Karyawan</th>
+            <th>Kode Pesanan</th>
+            <th>Jml Produksi</th>
+            <th>Total Nominal</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tabel-gaji">
+          <!-- Data Gaji -->
+        </tbody>
+      </table>
+    </div>
+
+    <div id="sub-pembukuan-belanja" style="display: none;">
+      <h3>🛍️ Data Belanja (Penambahan Stok)</h3>
+      <div class="card" style="text-align: left; margin-bottom: 20px;">
+        <label>Nama Bahan (dari Database):</label>
+        <select id="input-belanja-nama" class="input-form" onchange="updateSatuanBelanja()">
+          <option value="" disabled selected>Pilih Bahan yang Dibeli</option>
+        </select>
+        <div style="display: flex; gap: 10px;">
+          <div style="flex: 2;">
+            <label>Jumlah Dibeli:</label>
+            <input type="number" id="input-belanja-jumlah" class="input-form" placeholder="0">
+          </div>
+          <div style="flex: 1;">
+            <label>Satuan:</label>
+            <input type="text" id="input-belanja-satuan-display" class="input-form" readonly placeholder="-">
+          </div>
+        </div>
+        <div id="konversi-belanja-container" style="display: none; background: #2a2a2a; padding: 10px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #444;">
+          <label style="font-size: 12px; color: #D4AF37;">Konversi Satuan</label>
+          <p style="font-size: 12px; color: #ccc; margin: 0 0 10px 0;">Karena satuan belanja berbeda dengan satuan stok, mohon isi konversinya.</p>
+          <label>1 <span id="label-satuan-konversi" style="font-weight:bold;"></span> = ? <span id="label-satuan-db" style="font-weight:bold;"></span></label>
+          <input type="number" id="input-belanja-konversi" class="input-form" placeholder="Jumlah stok per satuan belanja">
+        </div>
+        <label>Total Nominal Belanja (Rp):</label>
+        <input type="number" id="input-belanja-nominal" class="input-form" placeholder="0">
+        <button onclick="simpanBelanja()" style="background: #D4AF37; color: #000; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; width: 100%;">Simpan & Tambah Stok</button>
+      </div>
+
+      <button onclick="exportBelanjaCSV()" style="margin-bottom: 10px; background: #28a745; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">Export CSV</button>
+      <input type="text" id="search-belanja" onkeyup="searchTable('search-belanja', 'tabel-belanja')" placeholder="🔍 Cari Data Belanja..." class="input-form" style="margin-bottom: 10px; padding: 10px;">
+      <table>
+        <thead>
+          <tr style="background: #333;">
+            <th>No</th>
+            <th>Nama Bahan</th>
+            <th>Jumlah</th>
+            <th>Satuan</th>
+            <th>Nominal</th>
+            <th>Waktu</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tabel-belanja">
+          <!-- Data Belanja -->
+        </tbody>
+      </table>
+    </div>
+
+    <div id="sub-pembukuan-bahan" style="display: none;">
+      <h3>📦 Database Bahan</h3>
+      <div class="card" style="text-align: left; margin-bottom: 20px;">
+        <label>Nama Bahan:</label>
+        <input type="text" id="input-bahan-nama" class="input-form" placeholder="Contoh: Bludru Standard" onblur="autofillBahanKonversi()">
+        <div style="display: flex; gap: 10px;">
+          <div style="flex: 1;">
+            <label>Stok Awal:</label>
+            <input type="number" id="input-bahan-stok" class="input-form" placeholder="0">
+          </div>
+          <div style="flex: 1;">
+            <label>Satuan Stok:</label>
+            <input type="text" id="input-bahan-satuan" class="input-form" placeholder="Contoh: pcs, meter">
+          </div>
+        </div>
+        <div style="background: #2a2a2a; padding: 10px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #444;">
+            <p style="font-size: 12px; color: #ccc; margin: 0 0 10px 0;">
+                Isi harga beli dalam satuan besar (roll, bal, dll) dan jumlah konversinya ke satuan stok untuk menghitung modal per pcs secara otomatis.
+            </p>
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 2;">
+                    <label>Harga Beli Satuan Besar (Rp):</label>
+                    <input type="number" id="input-bahan-harga-beli" class="input-form" placeholder="Contoh: 500000">
+                </div>
+                <div style="flex: 1;">
+                    <label>Satuan Beli:</label>
+                    <input type="text" id="input-bahan-satuan-beli" class="input-form" placeholder="Contoh: roll">
+                </div>
+            </div>
+            <label>Jumlah Hasil Konversi (ke Satuan Stok):</label>
+            <input type="number" id="input-bahan-konversi" class="input-form" placeholder="Contoh: 125 (artinya 1 roll = 125 pcs)">
+        </div>
+        <button onclick="tambahBahan()" style="background: #D4AF37; color: #000; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; width: 100%;">Tambah Bahan</button>
+      </div>
+
+      <button onclick="exportBahanCSV()" style="margin-bottom: 10px; background: #28a745; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">Export CSV</button>
+      <button onclick="bersihkanDuplikatBahan()" style="margin-bottom: 10px; background: #fd7e14; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">🧹 Bersihkan Duplikat</button>
+      <button onclick="updateSemuaBahan()" style="margin-bottom: 10px; background: #007bff; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">💾 Update Semua</button>
+      <input type="text" id="search-bahan" onkeyup="searchTable('search-bahan', 'tabel-bahan')" placeholder="🔍 Cari Bahan..." class="input-form" style="margin-bottom: 10px; padding: 10px;">
+      <table>
+        <thead>
+          <tr style="background: #333;">
+            <th>No</th>
+            <th>Nama Bahan</th>
+            <th>Stok</th>
+            <th>Satuan Stok</th>
+            <th>Harga Beli</th>
+            <th>Satuan Beli</th>
+            <th>Konversi</th>
+            <th>Harga Acuan/pcs</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tabel-bahan">
+          <!-- Data Bahan -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Halaman Laporan (Awalnya disembunyikan) -->
+  <div id="halaman-laporan" style="display: none; padding: 20px;">
+    <h2 style="text-align: center;">📊 Laporan Keuangan</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+      
+      <div class="card">
+        <h3>Omzet Kotor</h3>
+        <h2 id="laporan-omzet-kotor" style="color: #D4AF37;">Rp 0</h2>
+        <p style="font-size: 12px; color: #ccc;">Total pendapatan dari semua order.</p>
+      </div>
+
+      <div class="card">
+        <h3>Total Pengeluaran</h3>
+        <h2 id="laporan-total-pengeluaran" style="color: #dc3545;">Rp 0</h2>
+        <p style="font-size: 12px; color: #ccc;">Total modal produksi (COGS) barang terjual.</p>
+      </div>
+
+      <div class="card">
+        <h3>Omzet Bersih</h3>
+        <h2 id="laporan-omzet-bersih" style="color: #28a745;">Rp 0</h2>
+        <p style="font-size: 12px; color: #ccc;">Omzet Kotor - Total Pengeluaran.</p>
+      </div>
+
+      <div class="card">
+        <h3>Modal Terhutang</h3>
+        <h2 id="laporan-modal-terhutang" style="color: #ffc107;">Rp 0</h2>
+        <p id="laporan-deskripsi-modal" style="font-size: 12px; color: #ccc;">Modal yang belum kembali.</p>
+      </div>
+
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+      <h3 style="text-align: center;">💰 Rincian Bagi Hasil (dari Omzet Bersih)</h3>
+      <div id="laporan-bagi-hasil-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: left; margin-top: 15px;">
+        <!-- Data akan di-render oleh JS -->
+      </div>
+    </div>
+
+    <!-- Fitur Baru: Cetak Slip Gaji -->
+    <div class="card" style="margin-top: 20px;">
+      <h3 style="text-align: center;">🖨️ Cetak Slip Gaji Karyawan</h3>
+      <p style="font-size: 12px; color: #ccc; text-align: center; margin-bottom: 15px;">Cari nama karyawan untuk melihat riwayat kerjanya, lalu pilih item untuk dicetak dalam satu slip.</p>
+      
+      <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+        <input type="text" id="input-cetak-gaji-nama" class="input-form" placeholder="Masukkan Nama Karyawan..." style="margin-bottom: 0;">
+        <button onclick="cariGajiKaryawan()" style="background: var(--color-primary); color: #000; border: none; padding: 0 20px; border-radius: 8px; font-weight: bold; cursor: pointer;">Cari</button>
+      </div>
+
+      <div id="container-tabel-cetak-gaji" style="display: none;">
+        <table style="margin-bottom: 15px;">
+          <thead>
+            <tr style="background: #333;">
+              <th style="width: 40px; text-align: center;"><input type="checkbox" id="cb-gaji-all" onchange="toggleSelectAllGaji(this)"></th>
+              <th>Tanggal</th>
+              <th>Kode</th>
+              <th>Jml</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-cetak-gaji-body">
+            <!-- Data akan masuk di sini -->
+          </tbody>
+        </table>
+        <div style="text-align: right;">
+            <span id="total-selected-gaji" style="font-weight: bold; color: var(--color-primary); margin-right: 15px;">Total: Rp 0</span>
+            <button onclick="generateSlipGaji()" style="background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold;">Cetak Slip Terpilih</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fitur Baru: Cetak Slip Bagi Hasil -->
+    <div class="card" style="margin-top: 20px;">
+      <h3 style="text-align: center;">🖨️ Cetak Slip Bagi Hasil</h3>
+      <p style="font-size: 12px; color: #ccc; text-align: center; margin-bottom: 15px;">Cari nama penerima (sesuai setting) untuk menghitung bagian dari order Selesai.</p>
+      
+      <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+        <input type="text" id="input-cetak-bagihasil-nama" class="input-form" placeholder="Masukkan Nama Penerima..." style="margin-bottom: 0;">
+        <button onclick="cariBagiHasilPartner()" style="background: var(--color-primary); color: #000; border: none; padding: 0 20px; border-radius: 8px; font-weight: bold; cursor: pointer;">Cari</button>
+      </div>
+
+      <div id="container-tabel-cetak-bagihasil" style="display: none;">
+        <table style="margin-bottom: 15px;">
+          <thead>
+            <tr style="background: #333;">
+              <th style="width: 40px; text-align: center;"><input type="checkbox" id="cb-bagihasil-all" onchange="toggleSelectAllBagiHasil(this)"></th>
+              <th>Tanggal</th>
+              <th>Kode</th>
+              <th>Profit Bersih</th>
+              <th>Bagian (<span id="label-persen-bagihasil">0%</span>)</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-cetak-bagihasil-body">
+            <!-- Data akan masuk di sini -->
+          </tbody>
+        </table>
+        <div style="text-align: right;">
+            <span id="total-selected-bagihasil" style="font-weight: bold; color: var(--color-primary); margin-right: 15px;">Total: Rp 0</span>
+            <button onclick="generateSlipBagiHasil()" style="background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold;">Cetak Slip Terpilih</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+      <h3 style="text-align: center;">📦 Manajemen Status Bagi Hasil</h3>
+      <p style="font-size: 12px; color: #ccc; text-align: center; margin-bottom: 15px;">Gunakan tabel ini untuk menandai order yang bagi hasilnya sudah dibayarkan. Perubahan di sini hanya untuk penandaan, tidak mengubah total laporan di atas.</p>
+      <input type="text" id="search-bagihasil" onkeyup="searchTable('search-bagihasil', 'tabel-bagihasil-management')" placeholder="🔍 Cari Order..." class="input-form" style="margin-bottom: 10px; padding: 10px;">
+      <table>
+        <thead>
+          <tr style="background: #333;">
+            <th>Kode</th>
+            <th>Nama</th>
+            <th>Harga Jual</th>
+            <th>Status Order</th>
+            <th>Status Gaji</th>
+            <th>Status Bagi Hasil</th>
+            <th>Detail</th>
+            <th>Buat Invoice</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tabel-bagihasil-management">
+          <!-- Data akan di-render oleh JS -->
+        </tbody>
+      </table>
+
+    </div>
+
+    <!-- Fitur Baru: Format Data (Reset) -->
+    <div class="card" style="margin-top: 20px; border: 1px solid #b30000; background: rgba(179, 0, 0, 0.1);">
+      <h3 style="text-align: center; color: #dc3545; margin-top: 0;">⚠️ Manajemen Data (Zona Bahaya)</h3>
+      <p style="font-size: 12px; color: #ccc; text-align: center; margin-bottom: 15px;">Tombol di bawah ini akan <b>MENGHAPUS SEMUA DATA</b> pada kategori terkait secara permanen. Gunakan hanya jika Anda ingin mereset pembukuan.</p>
+      
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button onclick="formatDataOrder()" style="background: #b30000; color: #fff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; flex: 1; min-width: 150px;">🗑️ Format Data Order</button>
+        <button onclick="formatDataGaji()" style="background: #b30000; color: #fff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; flex: 1; min-width: 150px;">🗑️ Format Data Gaji</button>
+        <button onclick="formatDataBelanja()" style="background: #b30000; color: #fff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; flex: 1; min-width: 150px;">🗑️ Format Data Belanja</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Halaman Setting (Awalnya disembunyikan) -->
+  <div id="halaman-setting" style="display: none; padding: 20px; text-align: center;">
+    <h2>⚙️ Pengaturan</h2>
+    
+    <div id="menu-setting-utama">
+    <div class="card">
+      <h3>Versi Aplikasi</h3>
+      <p>v1.0.0</p>
+    </div>
+
+    <div class="card" style="margin-top: 20px; text-align: left;">
+      <h4 style="margin-top: 0; color: #D4AF37;">🖼️ Pengaturan Gambar</h4>
+      <button onclick="bukaSubSetting('gambar')" style="width: 100%; padding: 15px; background: #222; color: #D4AF37; border: 1px solid #D4AF37; border-radius: 8px; font-weight: bold; cursor: pointer;">🖼️ Gambar & Logo</button>
+    </div>
+
+    <div class="card" style="margin-top: 20px; text-align: left;">
+      <h4 style="margin-top: 0; color: #D4AF37;">📝 Pengaturan Teks & Tampilan</h4>
+      <button onclick="bukaSubSetting('header')" style="width: 100%; padding: 15px; background: #222; color: #D4AF37; border: 1px solid #D4AF37; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 10px;">📢 Header</button>
+      <button onclick="bukaSubSetting('welcome')" style="width: 100%; padding: 15px; background: #222; color: #D4AF37; border: 1px solid #D4AF37; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 10px;">🌟 Halaman Awal</button>
+      <button onclick="bukaSubSetting('teksberanda')" style="width: 100%; padding: 15px; background: #222; color: #D4AF37; border: 1px solid #D4AF37; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 10px;">🏠 Teks Beranda</button>
+      <button onclick="bukaSubSetting('tema')" style="width: 100%; padding: 15px; background: #222; color: #D4AF37; border: 1px solid #D4AF37; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 10px;">🎨 Tema</button>
+      <button onclick="bukaSubSetting('font')" style="width: 100%; padding: 15px; background: #222; color: #D4AF37; border: 1px solid #D4AF37; border-radius: 8px; font-weight: bold; cursor: pointer;">🅰️ Font</button>
+    </div>
+
+    <div class="card" style="margin-top: 20px; text-align: left;">
+      <h4 style="margin-top: 0; color: #D4AF37;">⚙️ Pengaturan Sistem</h4>
+      <button onclick="bukaSubSetting('harga')" style="width: 100%; padding: 15px; background: #222; color: #D4AF37; border: 1px solid #D4AF37; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 10px;">💰 Harga & Deskripsi</button>
+      <button onclick="bukaSubSetting('biaya')" style="width: 100%; padding: 15px; background: #222; color: #D4AF37; border: 1px solid #D4AF37; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 10px;">💸 Biaya Produksi</button>
+      <button onclick="bukaSubSetting('resep')" style="width: 100%; padding: 15px; background: #222; color: #D4AF37; border: 1px solid #D4AF37; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 10px;">📜 Resep Bahan</button>
+      <button onclick="bukaSubSetting('bagihasil')" style="width: 100%; padding: 15px; background: #222; color: #D4AF37; border: 1px solid #D4AF37; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 10px;">🤝 Bagi Hasil</button>
+      <button onclick="bukaSubSetting('modal')" style="width: 100%; padding: 15px; background: #222; color: #D4AF37; border: 1px solid #D4AF37; border-radius: 8px; font-weight: bold; cursor: pointer;">🏦 Modal Terhutang</button>
+    </div>
+    </div>
+
+    <div id="menu-setting-gambar" style="display: none;">
+    <button onclick="kembaliKeSetting()" class="btn-kembali" style="margin-bottom: 20px;">⬅ Kembali</button>
+
+    <div class="card" style="margin-top: 20px; text-align: left;">
+      <h3>💎 Ubah Logo Toko</h3>
+      <div class="input-group">
+        <label>Logo Utama <small style="color: #888;">(Header, Sidebar & Welcome)</small>: <span id="current-logo-status" class="text-samar"></span></label>
+        <input type="file" id="input-logo" accept="image/*">
+      </div>
+      <button onclick="terapkanLogo()" style="margin-top: 15px; background: #D4AF37; color: #000; width: 100%; font-weight: bold;">Apply Logo</button>
+      <button onclick="resetLogo()" style="margin-top: 10px; background: #b30000; color: white; width: 100%;">Reset Logo</button>
+    </div>
+
+    <div class="card" style="margin-top: 20px; text-align: left;">
+      <h3>🖼️ Ubah Gambar Galeri</h3>
+      
+      <div class="input-group">
+        <label>Gambar 1 <small style="color: #888;">(Nasional)</small>: <span id="current-img-1-status" class="text-samar"></span></label>
+        <input type="file" id="input-img-1" accept="image/*">
+      </div>
+      
+      <div class="input-group">
+        <label>Gambar 2 <small style="color: #888;">(AC)</small>: <span id="current-img-2-status" class="text-samar"></span></label>
+        <input type="file" id="input-img-2" accept="image/*">
+      </div>
+
+      <div class="input-group">
+        <label>Gambar 3 <small style="color: #888;">(Bordir)</small>: <span id="current-img-3-status" class="text-samar"></span></label>
+        <input type="file" id="input-img-3" accept="image/*">
+      </div>
+
+      <div class="input-group">
+        <label>Gambar 4 <small style="color: #888;">(Tinggi)</small>: <span id="current-img-4-status" class="text-samar"></span></label>
+        <input type="file" id="input-img-4" accept="image/*">
+      </div>
+
+      <div class="input-group">
+        <label>Gambar 5 <small style="color: #888;">(Anak)</small>: <span id="current-img-5-status" class="text-samar"></span></label>
+        <input type="file" id="input-img-5" accept="image/*">
+      </div>
+
+      <button onclick="terapkanGambar()" style="margin-top: 15px; background: #D4AF37; color: #000; width: 100%; font-weight: bold;">Apply Gambar</button>
+      <button onclick="resetGambar()" style="margin-top: 10px; background: #b30000; color: white; width: 100%;">Reset ke Default</button>
+    </div>
+
+    <div class="card" style="margin-top: 20px; text-align: left;">
+      <h3>📏 Ubah Panduan Ukuran</h3>
+      <div class="input-group">
+        <label>Gambar Panduan <small style="color: #888;">(Pop-up Ukuran)</small>: <span id="current-size-guide-status" class="text-samar"></span></label>
+        <input type="file" id="input-size-guide" accept="image/*">
+      </div>
+      <button onclick="terapkanSizeGuide()" style="margin-top: 15px; background: #D4AF37; color: #000; width: 100%; font-weight: bold;">Apply Panduan</button>
+      <button onclick="resetSizeGuide()" style="margin-top: 10px; background: #b30000; color: white; width: 100%;">Reset Panduan</button>
+    </div>
+
+    <div class="card" style="margin-top: 20px; text-align: left;">
+      <h3>📦 Ubah Gambar Produk</h3>
+      
+      <div class="input-group">
+        <label>Standard <small style="color: #888;">(Foto Utama)</small>: <span id="current-prod-standard-1-status" class="text-samar"></span></label>
+        <input type="file" id="input-prod-standard-1" accept="image/*">
+        <label style="margin-top: 5px;">Standard <small style="color: #888;">(Foto Samping)</small>: <span id="current-prod-standard-2-status" class="text-samar"></span></label>
+        <input type="file" id="input-prod-standard-2" accept="image/*">
+      </div>
+      
+      <div class="input-group">
+        <label>Premium <small style="color: #888;">(Foto Utama)</small>: <span id="current-prod-premium-1-status" class="text-samar"></span></label>
+        <input type="file" id="input-prod-premium-1" accept="image/*">
+        <label style="margin-top: 5px;">Premium <small style="color: #888;">(Foto Samping)</small>: <span id="current-prod-premium-2-status" class="text-samar"></span></label>
+        <input type="file" id="input-prod-premium-2" accept="image/*">
+      </div>
+
+      <div class="input-group">
+        <label>Exclusive <small style="color: #888;">(Foto Utama)</small>: <span id="current-prod-exclusive-1-status" class="text-samar"></span></label>
+        <input type="file" id="input-prod-exclusive-1" accept="image/*">
+        <label style="margin-top: 5px;">Exclusive <small style="color: #888;">(Foto Samping)</small>: <span id="current-prod-exclusive-2-status" class="text-samar"></span></label>
+        <input type="file" id="input-prod-exclusive-2" accept="image/*">
+      </div>
+
+      <div class="input-group">
+        <label>Custom <small style="color: #888;">(Foto Utama)</small>: <span id="current-prod-custom-1-status" class="text-samar"></span></label>
+        <input type="file" id="input-prod-custom-1" accept="image/*">
+        <label style="margin-top: 5px;">Custom <small style="color: #888;">(Foto Samping)</small>: <span id="current-prod-custom-2-status" class="text-samar"></span></label>
+        <input type="file" id="input-prod-custom-2" accept="image/*">
+      </div>
+
+      <button onclick="terapkanGambarProduk()" style="margin-top: 15px; background: #D4AF37; color: #000; width: 100%; font-weight: bold;">Apply Produk</button>
+      <button onclick="resetGambarProduk()" style="margin-top: 10px; background: #b30000; color: white; width: 100%;">Reset Produk</button>
+    </div>
+    </div>
+
+    <div id="menu-setting-teksberanda" style="display: none;">
+      <button onclick="kembaliKeSetting()" class="btn-kembali" style="margin-bottom: 20px;">⬅ Kembali</button>
+      
+      <div class="card" style="margin-top: 20px; text-align: left;">
+        <h3>🏠 Ubah Teks Galeri Beranda</h3>
+        
+        <!-- Loop manual untuk 5 item -->
+        <div class="input-group">
+          <label>Item 1 (Judul & Deskripsi):</label>
+          <input type="text" id="input-title-model-1" class="input-form" placeholder="Judul">
+          <input type="text" id="input-desc-model-1" class="input-form" placeholder="Deskripsi">
+        </div>
+        <div class="input-group">
+          <label>Item 2 (Judul & Deskripsi):</label>
+          <input type="text" id="input-title-model-2" class="input-form" placeholder="Judul">
+          <input type="text" id="input-desc-model-2" class="input-form" placeholder="Deskripsi">
+        </div>
+        <div class="input-group">
+          <label>Item 3 (Judul & Deskripsi):</label>
+          <input type="text" id="input-title-model-3" class="input-form" placeholder="Judul">
+          <input type="text" id="input-desc-model-3" class="input-form" placeholder="Deskripsi">
+        </div>
+        <div class="input-group">
+          <label>Item 4 (Judul & Deskripsi):</label>
+          <input type="text" id="input-title-model-4" class="input-form" placeholder="Judul">
+          <input type="text" id="input-desc-model-4" class="input-form" placeholder="Deskripsi">
+        </div>
+        <div class="input-group">
+          <label>Item 5 (Judul & Deskripsi):</label>
+          <input type="text" id="input-title-model-5" class="input-form" placeholder="Judul">
+          <input type="text" id="input-desc-model-5" class="input-form" placeholder="Deskripsi">
+        </div>
+  
+        <button onclick="terapkanTeksBeranda()" style="margin-top: 15px; background: #D4AF37; color: #000; width: 100%; font-weight: bold;">Simpan Teks</button>
+        <button onclick="resetTeksBeranda()" style="margin-top: 10px; background: #b30000; color: white; width: 100%;">Reset ke Default</button>
+      </div>
+    </div>
+
+    <div id="menu-setting-tema" style="display: none;">
+      <button onclick="kembaliKeSetting()" class="btn-kembali" style="margin-bottom: 20px;">⬅ Kembali</button>
+      
+      <div class="card" style="margin-top: 20px; text-align: left;">
+        <h3>🎨 Ubah Tema Aplikasi</h3>
+        <p style="font-size: 12px; color: #ccc;">Sesuaikan tampilan aplikasi dengan keinginan Anda.</p>
+        
+        <div class="input-group">
+          <label>Warna Utama (Tombol, Judul, Border):</label>
+          <input type="color" id="input-color-primary" class="input-form" value="#D4AF37" style="height: 50px; padding: 5px;">
+        </div>
+
+        <div class="input-group">
+          <label>Warna Latar Belakang (Body):</label>
+          <input type="color" id="input-bg-body" class="input-form" value="#121212" style="height: 50px; padding: 5px;">
+        </div>
+
+        <div class="input-group">
+          <label>Warna Header & Sidebar:</label>
+          <input type="color" id="input-bg-sidebar" class="input-form" value="#1a1a1a" style="height: 50px; padding: 5px;">
+        </div>
+
+        <div class="input-group">
+          <label>Warna Kartu/Konten:</label>
+          <input type="color" id="input-bg-card" class="input-form" value="#1e1e1e" style="height: 50px; padding: 5px;">
+        </div>
+
+        <div class="input-group">
+          <label>Warna Teks Utama:</label>
+          <input type="color" id="input-color-text" class="input-form" value="#ffffff" style="height: 50px; padding: 5px;">
+        </div>
+
+        <div class="input-group">
+          <label>Warna Border/Garis:</label>
+          <input type="color" id="input-color-border" class="input-form" value="#333333" style="height: 50px; padding: 5px;">
+        </div>
+
+        <button onclick="terapkanTema()" style="margin-top: 15px; background: #D4AF37; color: #000; width: 100%; font-weight: bold;">Simpan Tema</button>
+        <button onclick="resetTema()" style="margin-top: 10px; background: #b30000; color: white; width: 100%;">Reset ke Default</button>
+      </div>
+    </div>
+
+    <div id="menu-setting-font" style="display: none;">
+      <button onclick="kembaliKeSetting()" class="btn-kembali" style="margin-bottom: 20px;">⬅ Kembali</button>
+      
+      <div class="card" style="margin-top: 20px; text-align: left;">
+        <h3>🅰️ Ubah Jenis Font</h3>
+        <p style="font-size: 12px; color: #ccc;">Pilih gaya tulisan yang nyaman dibaca.</p>
+        
+        <div class="input-group">
+          <label>Pilih Font:</label>
+          <select id="input-font-family" class="input-form">
+              <option value="'Segoe UI', sans-serif">Segoe UI (Default - Modern)</option>
+              <option value="'Roboto', sans-serif">Roboto (Android Style)</option>
+              <option value="'Arial', sans-serif">Arial (Klasik)</option>
+              <option value="'Times New Roman', serif">Times New Roman (Formal)</option>
+              <option value="'Courier New', monospace">Courier New (Mesin Ketik)</option>
+              <option value="'Georgia', serif">Georgia (Elegan)</option>
+              <option value="'Verdana', sans-serif">Verdana (Lebar & Jelas)</option>
+              <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+          </select>
+        </div>
+
+        <button onclick="terapkanFont()" style="margin-top: 15px; background: #D4AF37; color: #000; width: 100%; font-weight: bold;">Simpan Font</button>
+        <button onclick="resetFont()" style="margin-top: 10px; background: #b30000; color: white; width: 100%;">Reset ke Default</button>
+      </div>
+    </div>
+
+    <div id="menu-setting-header" style="display: none;">
+      <button onclick="kembaliKeSetting()" class="btn-kembali" style="margin-bottom: 20px;">⬅ Kembali</button>
+      
+      <div class="card" style="margin-top: 20px; text-align: left;">
+        <h3>📢 Ubah Teks Header</h3>
+        <p style="font-size: 12px; color: #ccc;">Ubah judul utama dan subjudul di bagian atas aplikasi.</p>
+        
+        <div class="input-group">
+          <label>Judul Utama:</label>
+          <input type="text" id="input-header-title" class="input-form" placeholder="Judul utama aplikasi">
+        </div>
+        <div class="input-group">
+          <label>Subjudul:</label>
+          <input type="text" id="input-header-subtitle" class="input-form" placeholder="Subjudul atau slogan">
+        </div>
+
+        <button onclick="terapkanHeaderText()" style="margin-top: 15px; background: #D4AF37; color: #000; width: 100%; font-weight: bold;">Simpan Teks Header</button>
+        <button onclick="resetHeaderText()" style="margin-top: 10px; background: #b30000; color: white; width: 100%;">Reset ke Default</button>
+      </div>
+    </div>
+
+    <div id="menu-setting-welcome" style="display: none;">
+      <button onclick="kembaliKeSetting()" class="btn-kembali" style="margin-bottom: 20px;">⬅ Kembali</button>
+      
+      <div class="card" style="margin-top: 20px; text-align: left;">
+        <h3>🌟 Ubah Teks Halaman Awal</h3>
+        <p style="font-size: 12px; color: #ccc;">Ubah teks yang muncul saat aplikasi pertama kali dibuka.</p>
+        
+        <div class="input-group">
+          <label>Judul Utama (gunakan &lt;br&gt; untuk baris baru):</label>
+          <input type="text" id="input-welcome-title" class="input-form" placeholder="Judul utama halaman awal">
+        </div>
+        <div class="input-group">
+          <label>Subjudul:</label>
+          <input type="text" id="input-welcome-subtitle" class="input-form" placeholder="Subjudul atau slogan">
+        </div>
+
+        <button onclick="terapkanWelcomeText()" style="margin-top: 15px; background: #D4AF37; color: #000; width: 100%; font-weight: bold;">Simpan Teks Halaman Awal</button>
+        <button onclick="resetWelcomeText()" style="margin-top: 10px; background: #b30000; color: white; width: 100%;">Reset ke Default</button>
+      </div>
+    </div>
+
+    <div id="menu-setting-harga" style="display: none;">
+    <button onclick="kembaliKeSetting()" class="btn-kembali" style="margin-bottom: 20px;">⬅ Kembali</button>
+    <h3 style="text-align: center;">💰 Pengaturan Produk</h3>
+    <p style="font-size: 12px; color: #ccc; text-align: center; margin-bottom: 20px;">Atur harga, deskripsi, dan lihat modal produksi untuk setiap jenis produk.</p>
+
+    <!-- Kopyah Standard -->
+    <div class="card" style="margin-top: 20px; text-align: left;">
+      <h4 style="margin-top: 0;">Kopyah Standard</h4>
+      <div class="input-group"><label>Harga Jual: <span id="current-price-standard" class="text-samar"></span></label><input type="number" id="input-price-standard" class="input-form"></div>
+      <div class="input-group"><label>Harga Coret (Opsional): <span id="current-price-coret-standard" class="text-samar"></span></label><input type="number" id="input-price-coret-standard" class="input-form"></div>
+      <div class="input-group"><label>Deskripsi: <span id="current-desc-standard" class="text-samar"></span></label><input type="text" id="input-desc-standard" class="input-form"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; background: #2a2a2a; padding: 10px; border-radius: 8px; border: 1px solid #444;">
+        <div><span style="font-size: 12px; color: #ccc;">Modal Produksi/pcs</span><br><strong id="modal-display-standard" style="color: #D4AF37;"></strong></div>
+        <button onclick="showProductionCost('standard')" class="btn-sub-menu" style="flex: none; padding: 5px 10px; font-size: 12px;">Lihat Rincian</button>
+      </div>
+    </div>
+
+    <!-- Kopyah Premium -->
+    <div class="card" style="margin-top: 20px; text-align: left;">
+      <h4 style="margin-top: 0;">Kopyah Premium</h4>
+      <div class="input-group"><label>Harga Jual: <span id="current-price-premium" class="text-samar"></span></label><input type="number" id="input-price-premium" class="input-form"></div>
+      <div class="input-group"><label>Harga Coret (Opsional): <span id="current-price-coret-premium" class="text-samar"></span></label><input type="number" id="input-price-coret-premium" class="input-form"></div>
+      <div class="input-group"><label>Deskripsi: <span id="current-desc-premium" class="text-samar"></span></label><input type="text" id="input-desc-premium" class="input-form"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; background: #2a2a2a; padding: 10px; border-radius: 8px; border: 1px solid #444;">
+        <div><span style="font-size: 12px; color: #ccc;">Modal Produksi/pcs</span><br><strong id="modal-display-premium" style="color: #D4AF37;"></strong></div>
+        <button onclick="showProductionCost('premium')" class="btn-sub-menu" style="flex: none; padding: 5px 10px; font-size: 12px;">Lihat Rincian</button>
+      </div>
+    </div>
+
+    <!-- Kopyah Exclusive -->
+    <div class="card" style="margin-top: 20px; text-align: left;">
+      <h4 style="margin-top: 0;">Kopyah Exclusive</h4>
+      <div class="input-group"><label>Harga Jual: <span id="current-price-exclusive" class="text-samar"></span></label><input type="number" id="input-price-exclusive" class="input-form"></div>
+      <div class="input-group"><label>Harga Coret (Opsional): <span id="current-price-coret-exclusive" class="text-samar"></span></label><input type="number" id="input-price-coret-exclusive" class="input-form"></div>
+      <div class="input-group"><label>Deskripsi: <span id="current-desc-exclusive" class="text-samar"></span></label><input type="text" id="input-desc-exclusive" class="input-form"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; background: #2a2a2a; padding: 10px; border-radius: 8px; border: 1px solid #444;">
+        <div><span style="font-size: 12px; color: #ccc;">Modal Produksi/pcs</span><br><strong id="modal-display-exclusive" style="color: #D4AF37;"></strong></div>
+        <button onclick="showProductionCost('exclusive')" class="btn-sub-menu" style="flex: none; padding: 5px 10px; font-size: 12px;">Lihat Rincian</button>
+      </div>
+    </div>
+
+    <!-- Kopyah Custom -->
+    <div class="card" style="margin-top: 20px; text-align: left;">
+      <h4 style="margin-top: 0;">Kopyah Custom</h4>
+      <div class="input-group"><label>Harga Jual: <span id="current-price-custom" class="text-samar"></span></label><input type="number" id="input-price-custom" class="input-form"></div>
+      <div class="input-group"><label>Harga Coret (Opsional): <span id="current-price-coret-custom" class="text-samar"></span></label><input type="number" id="input-price-coret-custom" class="input-form"></div>
+      <div class="input-group"><label>Deskripsi: <span id="current-desc-custom" class="text-samar"></span></label><input type="text" id="input-desc-custom" class="input-form"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; background: #2a2a2a; padding: 10px; border-radius: 8px; border: 1px solid #444;">
+        <div><span style="font-size: 12px; color: #ccc;">Modal Produksi/pcs</span><br><strong id="modal-display-custom" style="color: #D4AF37;"></strong></div>
+        <button onclick="showProductionCost('custom')" class="btn-sub-menu" style="flex: none; padding: 5px 10px; font-size: 12px;">Lihat Rincian</button>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px;">
+      <button onclick="terapkanHargaDanDeskripsi()" style="background: #D4AF37; color: #000; width: 100%; font-weight: bold; padding: 15px; border-radius: 8px; border: none; cursor: pointer;">Terapkan Semua Perubahan</button>
+      <button onclick="resetHargaDanDeskripsi()" style="margin-top: 10px; background: #b30000; color: white; width: 100%; padding: 15px; border-radius: 8px; border: none; cursor: pointer;">Reset Semua ke Default</button>
+    </div>
+    </div>
+
+    <div id="menu-setting-biaya" style="display: none;">
+    <button onclick="kembaliKeSetting()" class="btn-kembali" style="margin-bottom: 20px;">⬅ Kembali</button>
+    
+    <div class="card" style="margin-top: 20px; text-align: left;">
+      <h3>💸 Ubah Biaya Produksi & Tambahan</h3>
+      <div class="input-group">
+        <label>Biaya Gaji per Pcs (Rp):</label>
+        <input type="number" id="input-cost-gaji" class="input-form" placeholder="5000">
+      </div>
+      <div class="input-group">
+        <label>Daftar Tambahan Harga Berdasarkan Tinggi:</label>
+        <div id="list-tambahan-tinggi" class="resep-list" style="margin-bottom: 10px;"></div>
+        <div style="display: flex; gap: 5px;">
+            <input type="number" id="input-new-height" class="input-form" placeholder="Tinggi (cm)" step="0.5" style="margin-bottom: 0;">
+            <input type="number" id="input-new-height-cost" class="input-form" placeholder="Tambahan (Rp)" style="margin-bottom: 0;">
+            <button onclick="tambahSettingTinggi()" class="btn-add-resep" style="height: auto; padding: 10px;">+</button>
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Biaya Tambahan Bordir (Custom):</label>
+        <input type="number" id="input-extra-cost-bordir" class="input-form" placeholder="20000">
+      </div>
+      <button onclick="terapkanBiayaProduksi()" style="margin-top: 15px; background: #D4AF37; color: #000; width: 100%; font-weight: bold;">Apply Biaya</button>
+      <button onclick="resetBiayaProduksi()" style="margin-top: 10px; background: #b30000; color: white; width: 100%;">Reset Biaya</button>
+    </div>
+    </div>
+
+    <div id="menu-setting-resep" style="display: none;">
+      <button onclick="kembaliKeSetting()" class="btn-kembali" style="margin-bottom: 20px;">⬅ Kembali</button>
+      
+      <div class="card" style="margin-top: 20px; text-align: left;">
+        <h3>📜 Atur Resep Bahan (per 1 Songkok)</h3>
+        <p style="font-size: 12px; color: #ccc; margin-bottom: 15px;">
+          Definisikan bahan yang dibutuhkan untuk membuat 1 buah songkok. 
+          Nama bahan harus sama persis dengan di "Database Bahan" agar stok bisa terpotong otomatis saat order 'Selesai'.
+        </p>
+    
+        <!-- Resep Dasar -->
+        <h4>Bahan Dasar (Umum untuk semua jenis)</h4>
+        <div id="resep-dasar-list" class="resep-list"></div>
+        <div style="display: flex; gap: 10px; margin-top: 10px;">
+          <input type="text" id="input-resep-dasar-nama" class="input-form" placeholder="Nama Bahan Dasar Baru">
+          <input type="number" id="input-resep-dasar-qty" class="input-form" placeholder="Jumlah" step="0.01">
+          <button onclick="tambahBahanResep('dasar')" class="btn-add-resep">+ Tambah</button>
+        </div>
+    
+        <!-- Resep Variabel -->
+        <h4 style="margin-top: 30px;">Bahan Variabel (Spesifik per jenis)</h4>
+        <p style="font-size: 12px; color: #ccc; margin-bottom: 15px;">
+          Gunakan tombol "Hitung Modal/pcs" untuk melihat rincian biaya produksi per songkok berdasarkan resep dan riwayat belanja bahan.
+        </p>
+        
+        <div class="resep-produk-container">
+          <h5>Kopyah Standard</h5>
+          <div id="resep-standard-list" class="resep-list"></div>
+          <div style="display: flex; gap: 10px; margin-top: 10px;">
+            <input type="text" id="input-resep-standard-nama" class="input-form" placeholder="Nama Bahan (misal: Bludru Standard)">
+            <input type="number" id="input-resep-standard-qty" class="input-form" placeholder="Jumlah" step="0.01">
+            <button onclick="tambahBahanResep('standard')" class="btn-add-resep">+ Tambah</button>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; background: #1e1e1e; padding: 10px; border-radius: 8px; border: 1px solid #444;">
+          <button onclick="showProductionCost('standard')" class="btn-sub-menu" style="flex: none; padding: 5px 10px; font-size: 12px;">Hitung Modal/pcs</button>
+          <span id="cost-display-standard" style="font-weight: bold; color: #D4AF37;"></span>
+        </div>
+    
+        <div class="resep-produk-container">
+          <h5>Kopyah Premium</h5>
+          <div id="resep-premium-list" class="resep-list"></div>
+          <div style="display: flex; gap: 10px; margin-top: 10px;">
+            <input type="text" id="input-resep-premium-nama" class="input-form" placeholder="Nama Bahan (misal: Bludru Premium)">
+            <input type="number" id="input-resep-premium-qty" class="input-form" placeholder="Jumlah" step="0.01">
+            <button onclick="tambahBahanResep('premium')" class="btn-add-resep">+ Tambah</button>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; background: #1e1e1e; padding: 10px; border-radius: 8px; border: 1px solid #444;">
+          <button onclick="showProductionCost('premium')" class="btn-sub-menu" style="flex: none; padding: 5px 10px; font-size: 12px;">Hitung Modal/pcs</button>
+          <span id="cost-display-premium" style="font-weight: bold; color: #D4AF37;"></span>
+        </div>
+    
+        <div class="resep-produk-container">
+          <h5>Kopyah Exclusive</h5>
+          <div id="resep-exclusive-list" class="resep-list"></div>
+          <div style="display: flex; gap: 10px; margin-top: 10px;">
+            <input type="text" id="input-resep-exclusive-nama" class="input-form" placeholder="Nama Bahan (misal: Bludru Exclusive)">
+            <input type="number" id="input-resep-exclusive-qty" class="input-form" placeholder="Jumlah" step="0.01">
+            <button onclick="tambahBahanResep('exclusive')" class="btn-add-resep">+ Tambah</button>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; background: #1e1e1e; padding: 10px; border-radius: 8px; border: 1px solid #444;">
+          <button onclick="showProductionCost('exclusive')" class="btn-sub-menu" style="flex: none; padding: 5px 10px; font-size: 12px;">Hitung Modal/pcs</button>
+          <span id="cost-display-exclusive" style="font-weight: bold; color: #D4AF37;"></span>
+        </div>
+    
+        <div class="resep-produk-container">
+          <h5>Kopyah Custom</h5>
+          <div id="resep-custom-list" class="resep-list"></div>
+          <div style="display: flex; gap: 10px; margin-top: 10px;">
+            <input type="text" id="input-resep-custom-nama" class="input-form" placeholder="Bahan spesifik untuk custom">
+            <input type="number" id="input-resep-custom-qty" class="input-form" placeholder="Jumlah" step="0.01">
+            <button onclick="tambahBahanResep('custom')" class="btn-add-resep">+ Tambah</button>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; background: #1e1e1e; padding: 10px; border-radius: 8px; border: 1px solid #444;">
+          <button onclick="showProductionCost('custom')" class="btn-sub-menu" style="flex: none; padding: 5px 10px; font-size: 12px;">Hitung Modal/pcs</button>
+          <span id="cost-display-custom" style="font-weight: bold; color: #D4AF37;"></span>
+        </div>
+    
+        <button onclick="resetSemuaResep()" style="margin-top: 20px; background: #b30000; color: white; width: 100%;">Reset Semua Resep ke Default</button>
+      </div>
+    </div>
+    </div>
+
+    <div id="menu-setting-bagihasil" style="display: none;">
+      <button onclick="kembaliKeSetting()" class="btn-kembali" style="margin-bottom: 20px;">⬅ Kembali</button>
+      
+      <div class="card" style="margin-top: 20px; text-align: left;">
+        <h3>🤝 Atur Penerima Bagi Hasil</h3>
+        <p style="font-size: 12px; color: #ccc; margin-bottom: 15px;">Daftar penerima bagi hasil dari omzet bersih. Pastikan total persentase adalah 100%.</p>
+        
+        <div id="list-penerima-bagihasil" class="resep-list">
+            <!-- Daftar penerima akan dirender di sini -->
+        </div>
+        <p id="total-persen-bagihasil" style="text-align: right; font-weight: bold; margin-top: 10px;"></p>
+    
+        <div class="resep-produk-container" style="margin-top: 20px;">
+            <h5>Tambah Penerima Baru</h5>
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <input type="text" id="input-nama-penerima" class="input-form" placeholder="Nama Penerima">
+                <input type="number" id="input-persen-penerima" class="input-form" placeholder="Persen (%)" step="0.1">
+                <button onclick="tambahPenerimaBagiHasil()" class="btn-add-resep">+ Tambah</button>
+            </div>
+        </div>
+    
+        <button onclick="resetBagiHasil()" style="margin-top: 20px; background: #b30000; color: white; width: 100%;">Reset ke Default</button>
+      </div>
+      </div>
+
+    <div id="menu-setting-modal" style="display: none;">
+      <button onclick="kembaliKeSetting()" class="btn-kembali" style="margin-bottom: 20px;">⬅ Kembali</button>
+      
+      <div class="card" style="margin-top: 20px; text-align: left;">
+        <h3>🏦 Atur Modal Terhutang</h3>
+        <p style="font-size: 12px; color: #ccc; margin-bottom: 15px;">Masukkan total modal yang masih terhutang.</p>
+        
+        <div class="input-group">
+          <label>Nominal Modal Terhutang (Rp):</label>
+          <input type="number" id="input-modal-terhutang" class="input-form" placeholder="0">
+        </div>
+  
+        <button onclick="simpanModalTerhutang()" style="margin-top: 15px; background: #D4AF37; color: #000; width: 100%; font-weight: bold;">Simpan Modal</button>
+        <button onclick="resetModalTerhutang()" style="margin-top: 10px; background: #b30000; color: white; width: 100%;">Reset Modal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Halaman BEP & Profit -->
+  <div id="halaman-bep" style="display: none; padding: 20px;">
+    <h2 style="text-align: center;">📈 Ringkasan BEP & Profit</h2>
+    <p style="text-align: center; font-size: 14px; color: #ccc; margin-bottom: 30px;">
+      Analisis perbandingan antara modal produksi (termasuk bahan & gaji) dengan harga jual untuk setiap jenis produk.
+    </p>
+    <div id="bep-summary-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+      <!-- Ringkasan BEP akan dirender di sini oleh JS -->
+    </div>
+  </div>
+
+  <!-- 3. Taskbar (Menu Bawah) -->
+  <nav class="taskbar">
+    <img id="logo-header" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Logo SR Production" class="logo">
+    <ul class="menu">
+      <li><a id="nav-beranda" href="#" onclick="gantiHalaman('beranda')" class="active">🏠 Beranda</a></li>
+      <li><a id="nav-pesan" href="#" onclick="gantiHalaman('pesan')">📦 Pesan Sekarang</a></li>
+      <li><a id="nav-pembukuan" href="#" onclick="gantiHalaman('pembukuan')">📚 Pembukuan</a></li>
+      <li><a id="nav-laporan" href="#" onclick="gantiHalaman('laporan')">📊 Laporan</a></li>
+      <li><a id="nav-bep" href="#" onclick="gantiHalaman('bep')">📈 BEP & Profit</a></li>
+      <li><a id="nav-setting" href="#" onclick="gantiHalaman('setting')">⚙️ Setting</a></li>
+    </ul>
+  </nav>
+  </div>
+
+  <!-- Modal Zoom Gambar -->
+  <div id="image-modal" class="modal-zoom" onclick="closeZoom()">
+    <span class="close-zoom">&times;</span>
+    <img class="modal-content" id="img-zoom">
+  </div>
+
+  <!-- Modal Size Guide -->
+  <div id="size-guide-modal" class="modal-zoom" onclick="closeSizeGuide()">
+    <span class="close-zoom">&times;</span>
+    <img id="img-size-guide" class="modal-content" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Panduan Ukuran">
+  </div>
+
+  <!-- Modal Detail Bagi Hasil -->
+  <div id="detail-bagihasil-modal" class="modal-zoom">
+    <div class="modal-content" style="width: 90%; max-width: 500px; padding: 20px; background: #1e1e1e; text-align: left;">
+        <span class="close-zoom" onclick="closeDetailBagiHasil()">&times;</span>
+        <h3 id="detail-bagihasil-title" style="margin-top: 0;">Detail Bagi Hasil Order</h3>
+        <div id="detail-bagihasil-content">
+            <!-- Content will be rendered by JS -->
+        </div>
+    </div>
+  </div>
+
+  <!-- Modal Detail Order -->
+  <div id="detail-order-modal" class="modal-zoom">
+    <div class="modal-content" style="width: 90%; max-width: 500px; padding: 20px; background: #1e1e1e; text-align: left;">
+        <span class="close-zoom" onclick="closeDetailOrderModal()">&times;</span>
+        <h3 id="detail-order-title" style="margin-top: 0;">Detail Pesanan</h3>
+        <div id="detail-order-content" style="font-size: 14px; line-height: 1.6;">
+            <!-- Content will be rendered by JS -->
+        </div>
+    </div>
+  </div>
+
+  <!-- Modal Edit Harga Per Item -->
+  <div id="edit-harga-modal" class="modal-zoom">
+    <div class="modal-content" style="width: 95%; max-width: 700px; padding: 20px; background: #1e1e1e; text-align: left;">
+        <span class="close-zoom" onclick="closeEditHargaModal()">&times;</span>
+        <h3 style="margin-top: 0; color: var(--color-primary);">Edit Harga Per Item</h3>
+        <p style="font-size: 12px; color: #ccc;">Sesuaikan harga satuan untuk setiap item. Total pesanan akan dihitung ulang otomatis.</p>
+        <div id="edit-harga-content" style="margin-top: 15px;">
+            <!-- Form akan di-render oleh JS -->
+        </div>
+        <button onclick="simpanHargaDetail()" style="margin-top: 20px; background: var(--color-primary); color: #000; width: 100%; padding: 10px; border: none; font-weight: bold; border-radius: 5px; cursor: pointer;">Simpan Perubahan Harga</button>
+    </div>
+  </div>
+
+  <!-- Modal Detail Modal Produksi -->
+  <div id="detail-produksi-modal" class="modal-zoom">
+    <div class="modal-content" style="width: 90%; max-width: 600px; padding: 20px; background: #1e1e1e; text-align: left;">
+        <span class="close-zoom" onclick="closeDetailProduksi()">&times;</span>
+        <h3 id="detail-produksi-title" style="margin-top: 0;">Detail Modal Produksi</h3>
+        <div id="detail-produksi-content">
+            <!-- Content will be rendered by JS -->
+        </div>
+    </div>
+  </div>
+
+  <!-- Modal Invoice -->
+  <div id="invoice-modal" class="modal-zoom">
+    <div class="modal-content" style="width: 90%; max-width: 600px; padding: 20px; background: #1e1e1e; text-align: left; max-height: 85vh; overflow-y: auto;">
+        <span class="close-zoom" onclick="closeInvoiceModal()">&times;</span>
+        <div id="invoice-modal-content">
+            <!-- Content will be rendered by JS -->
+        </div>
+    </div>
+  </div>
+
+  <!-- Modal Slip Gaji -->
+  <div id="slip-gaji-modal" class="modal-zoom">
+    <div class="modal-content" style="width: 90%; max-width: 600px; padding: 20px; background: #1e1e1e; text-align: left; max-height: 85vh; overflow-y: auto;">
+        <span class="close-zoom" onclick="closeSlipGajiModal()">&times;</span>
+        <div id="slip-gaji-content">
+            <!-- Content will be rendered by JS -->
+        </div>
+    </div>
+  </div>
+
+  <!-- Modal Slip Bagi Hasil -->
+  <div id="slip-bagihasil-modal" class="modal-zoom">
+    <div class="modal-content" style="width: 90%; max-width: 600px; padding: 20px; background: #1e1e1e; text-align: left; max-height: 85vh; overflow-y: auto;">
+        <span class="close-zoom" onclick="closeSlipBagiHasilModal()">&times;</span>
+        <div id="slip-bagihasil-content">
+            <!-- Content will be rendered by JS -->
+        </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">Item ditambahkan ke keranjang!</div>
+
+  <!-- Firebase SDK (Compatibility v9) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-storage-compat.js"></script>
+  <!-- Akhir dari Firebase SDK -->
+
+  <script src="script.js"></script>
+</body>
+</html>
