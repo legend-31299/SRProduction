@@ -2,6 +2,89 @@
 // URL Gambar Kosong (Transparan) untuk default agar tidak kena blokir AdBlocker/Internet
 const EMPTY_IMAGE_URL = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
+// GANTI INI dengan API Key ImgBB Anda sendiri (Dapatkan di https://api.imgbb.com/)
+const IMGBB_API_KEY = "340a8a76da4f4aa16468527130145b7a"; // Segera ganti dengan API Key baru Anda
+
+// --- ROLE-BASED ACCESS CONTROL (Sistem Login Sederhana) ---
+let currentUserRole = 'customer'; // Default peran awal
+let adminPass = 'admin123'; // Password default Admin
+let ownerPass = 'owner123'; // Password default Owner
+const rolePermissions = {
+    customer: ['beranda', 'pesan', 'checkout'],
+    admin: ['beranda', 'pesan', 'pembukuan', 'checkout'],
+    owner: ['beranda', 'pesan', 'pembukuan', 'laporan', 'checkout', 'bep', 'setting']
+};
+
+function openLoginModal() {
+    document.getElementById('login-modal').style.display = 'block';
+    document.getElementById('login-password').focus();
+}
+
+function closeLoginModal() {
+    document.getElementById('login-modal').style.display = 'none';
+    document.getElementById('login-password').value = '';
+}
+
+function handleLogin() {
+    const passInput = document.getElementById('login-password');
+    const pass = passInput ? passInput.value : '';
+    
+    // Silakan sesuaikan password di bawah ini sesuai keinginan Anda
+    if (pass === ownerPass) {
+        currentUserRole = 'owner';
+    } else if (pass === adminPass) {
+        currentUserRole = 'admin';
+    } else if (pass === '') {
+        currentUserRole = 'customer';
+    } else {
+        alert("Password salah! Kosongkan password jika ingin masuk sebagai Customer.");
+        return;
+    }
+    
+    // Simpan role ke localStorage agar sesi bertahan saat refresh
+    localStorage.setItem('userRole', currentUserRole);
+    closeLoginModal();
+
+    applyRolePermissions();
+    masukToko();
+}
+
+function handleLogout() {
+    if (confirm("Apakah Anda yakin ingin keluar?")) {
+        localStorage.removeItem('userRole');
+        location.reload(); // Refresh halaman untuk kembali ke Welcome Screen
+    }
+}
+
+function checkSavedSession() {
+    const savedRole = localStorage.getItem('userRole');
+    if (savedRole) {
+        currentUserRole = savedRole;
+        applyRolePermissions();
+        
+        // Langsung tampilkan aplikasi dan sembunyikan welcome screen tanpa menunggu animasi
+        const screen = document.getElementById('welcome-screen');
+        const appContainer = document.getElementById('app-container');
+        if (screen) screen.style.display = 'none';
+        if (appContainer) appContainer.style.display = 'block';
+        document.body.classList.add('sidebar-hidden');
+    }
+}
+
+function applyRolePermissions() {
+    const mapping = {
+        'pembukuan': ['owner', 'admin'],
+        'laporan': ['owner'],
+        'bep': ['owner'],
+        'setting': ['owner']
+    };
+    
+    Object.keys(mapping).forEach(id => {
+        const el = document.getElementById('menu-' + id);
+        if (el) el.style.display = mapping[id].includes(currentUserRole) ? 'block' : 'none';
+    });
+}
+
 // Fungsi Masuk Toko (Dari Welcome Screen) - Didefinisikan di awal agar tetap bisa diakses meskipun Firebase bermasalah
 function masukToko() {
   console.log("script.js: masukToko() function called.");
@@ -729,6 +812,12 @@ function generateInvoice() {
 
 // Fungsi Ganti Halaman
 function gantiHalaman(halaman) {
+  // Validasi ijin akses berdasarkan role sebelum pindah halaman
+  if (rolePermissions[currentUserRole] && !rolePermissions[currentUserRole].includes(halaman)) {
+    showToast("Akses Ditolak: Menu ini tidak tersedia untuk akun Anda.");
+    return;
+  }
+
   const pages = ['beranda', 'pesan', 'pembukuan', 'laporan', 'checkout', 'bep', 'setting'];
   pages.forEach(id => {
     const el = document.getElementById('halaman-' + id);
@@ -2266,6 +2355,58 @@ function searchTable(inputId, tableId) {
   }
 }
 
+// Fungsi pembantu untuk mengunggah gambar ke ImgBB
+async function uploadToImgBB(file) {
+    const formData = new FormData();
+    // Menggunakan timestamp agar nama file unik dan menghindari nama default "blob.jpg"
+    const fileName = `sr_img_${Date.now()}.jpg`;
+    formData.append("image", file, fileName);
+
+    try {
+        const response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+            method: "POST",
+            body: formData
+        });
+        const data = await response.json();
+        if (data.success) {
+            return data.data.url; // Mengembalikan URL langsung gambar
+        } else {
+            throw new Error(data.error.message);
+        }
+    } catch (error) {
+        console.error("Upload Error:", error);
+        throw error;
+    }
+}
+
+// Fungsi untuk kompresi gambar sebelum upload agar tidak lemot dan hemat storage
+function compressImage(file, maxWidth = 1024, quality = 0.7) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = (event) => {
+      const img = new Image();
+      img.src = event.target.result;
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let width = img.width;
+        let height = img.height;
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob((blob) => resolve(blob), 'image/jpeg', quality);
+      };
+      img.onerror = reject;
+    };
+    reader.onerror = reject;
+  });
+}
+
 // --- FITUR UBAH GAMBAR ---
 
 // Fungsi Terapkan Logo (Apply)
@@ -2277,44 +2418,21 @@ async function terapkanLogo() {
       alert('File yang dipilih bukan gambar. Silakan pilih file gambar.');
       return;
     }
-    showToast("Memproses logo...");
-
-    // --- SOLUSI ALTERNATIF: Simpan gambar sebagai Base64 di Firestore ---
-    // Ini untuk menghindari masalah aktivasi Storage & CORS
-    const reader = new FileReader();
-    reader.onload = async (e) => {
-      const base64String = e.target.result;
     try {
-      // Simpan file asli ke Firebase Storage folder 'logos'
-      const storageRef = storage.ref(`logos/${Date.now()}_${file.name}`);
-      const snapshot = await storageRef.put(file);
-      const downloadURL = await snapshot.ref.getDownloadURL();
+      showToast("Mengunggah Logo...");
+      const compressedBlob = await compressImage(file, 800, 0.8);
+      const downloadURL = await uploadToImgBB(compressedBlob);
 
-      try {
-        // Simpan string Base64 langsung ke Firestore
-        await db.collection('settings').doc('images').update({
-          'imageUrls.logo': base64String,
-          'imageNames.logo': file.name
-        });
       await db.collection('settings').doc('images').update({
         'imageUrls.logo': downloadURL,
         'imageNames.logo': file.name
       });
-
-        showToast("Logo berhasil diproses dan disimpan!");
-        // UI akan terupdate otomatis oleh listener onSnapshot
-        input.value = ''; 
-      } catch (error) {
-        console.error("Error saving logo to Firestore: ", error);
-        alert("Gagal menyimpan logo: " + (error.message || error));
-      }
-    };
-    reader.readAsDataURL(file);
-      showToast("Logo berhasil diunggah ke Storage!");
+      
+      showToast("Logo berhasil diperbarui!");
       input.value = '';
     } catch (error) {
-      console.error("Error uploading logo: ", error);
-      alert("Gagal mengunggah logo ke Storage.");
+      console.error("Error logo: ", error);
+      alert("Gagal: " + error.message);
     }
   } else {
     alert("Silakan pilih file logo terlebih dahulu.");
@@ -2344,55 +2462,42 @@ async function terapkanGambar() {
   const urlsToUpdate = {};
   let fileCount = 0;
 
-  for (let i = 1; i <= 5; i++) {
-    const input = document.getElementById(`input-img-${i}`);
-    if (input && input.files[0]) {
-      const file = input.files[0];
-      if (!file.type.startsWith('image/')) {
-        alert('File yang dipilih pada slot ' + i + ' bukan gambar. Mohon pilih ulang.');
-        continue; // skip this file but keep looping
-      }
-      fileCount++;
-      
-      // SOLUSI ALTERNATIF: Gunakan FileReader
-      const uploadPromise = new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            urlsToUpdate[`imageUrls.gallery.img_${i}`] = e.target.result;
-            urlsToUpdate[`imageNames.gallery.img_${i}`] = file.name;
-            resolve();
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      const storageRef = storage.ref(`gallery/img_${i}_${Date.now()}`);
-      const uploadTask = storageRef.put(file).then(async (snapshot) => {
-        const url = await snapshot.ref.getDownloadURL();
-        urlsToUpdate[`imageUrls.gallery.img_${i}`] = url;
-        urlsToUpdate[`imageNames.gallery.img_${i}`] = file.name;
-      });
-      uploadPromises.push(uploadPromise);
-      uploadPromises.push(uploadTask);
+    for (let i = 1; i <= 5; i++) {
+        const input = document.getElementById(`input-img-${i}`);
+        if (input && input.files[0]) {
+            const file = input.files[0];
+            if (!file.type.startsWith('image/')) {
+                alert('File pada slot ' + i + ' bukan gambar.');
+                continue;
+            }
+            fileCount++;
+            
+            const task = (async (index, f) => {
+                const blob = await compressImage(f, 1024, 0.7);
+                const url = await uploadToImgBB(blob);
+                urlsToUpdate[`imageUrls.gallery.img_${index}`] = url;
+                urlsToUpdate[`imageNames.gallery.img_${index}`] = f.name;
+            })(i, file);
+            uploadPromises.push(task);
+        }
     }
-  }
   
   if (fileCount === 0) {
     alert("Silakan pilih minimal satu gambar untuk diterapkan.");
     return;
   }
-
-  showToast(`Memproses ${fileCount} gambar galeri...`);
+  showToast(`Sedang mengunggah ${fileCount} gambar ke Galeri...`);
 
   try {
     await Promise.all(uploadPromises);
     if (Object.keys(urlsToUpdate).length > 0) {
       await db.collection('settings').doc('images').update(urlsToUpdate);
-      showToast("Gambar galeri berhasil diproses dan disimpan!");
-      showToast("Gambar galeri berhasil diunggah ke Storage!");
+      showToast("Galeri berhasil diperbarui!");
       for (let i = 1; i <= 5; i++) { const inp = document.getElementById(`input-img-${i}`); if (inp) inp.value = ''; }
     }
   } catch (error) {
-    console.error("Error processing gallery images: ", error);
-    alert("Gagal memproses gambar galeri: " + (error.message || error));
+    console.error("Error galeri: ", error);
+    alert("Gagal unggah galeri: " + error.message);
   }
 }
 
@@ -2430,41 +2535,21 @@ async function terapkanSizeGuide() {
       alert('File yang dipilih bukan gambar. Silakan pilih file gambar.');
       return;
     }
-    showToast("Memproses panduan ukuran...");
-
-    // SOLUSI ALTERNATIF: Gunakan FileReader
-    const reader = new FileReader();
-    reader.onload = async (e) => {
-        const base64String = e.target.result;
-        try {
-            await db.collection('settings').doc('images').update({
-                'imageUrls.sizeGuide': base64String,
-                'imageNames.sizeGuide': file.name
-            });
-            showToast("Panduan ukuran berhasil diproses dan disimpan!");
-            input.value = '';
-        } catch (error) {
-            console.error("Error saving size guide: ", error);
-            alert("Gagal menyimpan panduan ukuran: " + (error.message || error));
-        }
-    };
-    reader.readAsDataURL(file);
     try {
-      const storageRef = storage.ref(`guides/size_guide_${Date.now()}`);
-      const snapshot = await storageRef.put(file);
-      const url = await snapshot.ref.getDownloadURL();
+      showToast("Mengunggah panduan...");
+      const compressedBlob = await compressImage(file, 1024, 0.8);
+      const url = await uploadToImgBB(compressedBlob);
 
       await db.collection('settings').doc('images').update({
         'imageUrls.sizeGuide': url,
         'imageNames.sizeGuide': file.name
       });
-      showToast("Panduan ukuran berhasil diunggah!");
+      showToast("Panduan ukuran diperbarui!");
       input.value = '';
     } catch (error) {
-      console.error("Error uploading size guide: ", error);
-      alert("Gagal mengunggah panduan ukuran.");
+      console.error("Error size guide: ", error);
+      alert("Gagal: " + error.message);
     }
-
   } else {
     alert("Silakan pilih file gambar terlebih dahulu.");
   }
@@ -2504,24 +2589,13 @@ async function terapkanGambarProduk() {
         }
         fileCount++;
         
-        // SOLUSI ALTERNATIF: Gunakan FileReader
-        const uploadPromise = new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                urlsToUpdate[`imageUrls.products.${type}_${i}`] = e.target.result;
-                urlsToUpdate[`imageNames.products.${type}_${i}`] = file.name;
-                resolve();
-            };
-            reader.onerror = reject;
-            reader.readAsDataURL(file);
-        const storageRef = storage.ref(`products/${type}_${i}_${Date.now()}`);
-        const uploadTask = storageRef.put(file).then(async (snapshot) => {
-          const url = await snapshot.ref.getDownloadURL();
-          urlsToUpdate[`imageUrls.products.${type}_${i}`] = url;
-          urlsToUpdate[`imageNames.products.${type}_${i}`] = file.name;
-        });
-        uploadPromises.push(uploadPromise);
-        uploadPromises.push(uploadTask);
+        const task = (async (t, idx, f) => {
+            const blob = await compressImage(f, 1000, 0.7);
+            const url = await uploadToImgBB(blob);
+            urlsToUpdate[`imageUrls.products.${t}_${idx}`] = url;
+            urlsToUpdate[`imageNames.products.${t}_${idx}`] = f.name;
+        })(type, i, file);
+        uploadPromises.push(task);
       }
     }
   });
@@ -2531,22 +2605,21 @@ async function terapkanGambarProduk() {
     return;
   }
 
-  showToast(`Memproses ${fileCount} gambar produk...`);
+  showToast(`Mengunggah ${fileCount} gambar produk...`);
 
   try {
     await Promise.all(uploadPromises);
     if (Object.keys(urlsToUpdate).length > 0) {
       await db.collection('settings').doc('images').update(urlsToUpdate);
-      showToast("Gambar produk berhasil diproses dan disimpan!");
-      showToast("Gambar produk berhasil diunggah ke Storage!");
+      showToast("Gambar produk diperbarui!");
       products.forEach(type => {
           const i1 = document.getElementById(`input-prod-${type}-1`); if (i1) i1.value = '';
           const i2 = document.getElementById(`input-prod-${type}-2`); if (i2) i2.value = '';
       });
     }
   } catch (error) {
-    console.error("Error processing product images: ", error);
-    alert("Gagal memproses gambar produk: " + (error.message || error));
+    console.error("Error produk: ", error);
+    alert("Gagal unggah produk: " + error.message);
   }
 }
 
@@ -3018,7 +3091,7 @@ function bukaSubSetting(id) {
   document.getElementById('menu-setting-utama').style.display = 'none';
   
   // Sembunyikan semua sub-menu
-  const subMenus = ['gambar', 'harga', 'biaya', 'resep', 'bagihasil', 'modal', 'teksberanda', 'tema', 'font', 'header', 'welcome'];
+  const subMenus = ['gambar', 'harga', 'biaya', 'resep', 'bagihasil', 'modal', 'teksberanda', 'tema', 'font', 'header', 'welcome', 'keamanan'];
   subMenus.forEach(menu => {
     const el = document.getElementById('menu-setting-' + menu);
     if (el) el.style.display = 'none';
@@ -3043,7 +3116,7 @@ function bukaSubSetting(id) {
 function kembaliKeSetting() {
   document.getElementById('menu-setting-utama').style.display = 'block';
   
-  const subMenus = ['gambar', 'harga', 'biaya', 'resep', 'bagihasil', 'modal', 'teksberanda', 'tema', 'font', 'header', 'welcome'];
+  const subMenus = ['gambar', 'harga', 'biaya', 'resep', 'bagihasil', 'modal', 'teksberanda', 'tema', 'font', 'header', 'welcome', 'keamanan'];
   subMenus.forEach(menu => {
     const el = document.getElementById('menu-setting-' + menu);
     if (el) el.style.display = 'none';
@@ -3192,6 +3265,10 @@ function zoomImage(src) {
   const modalImg = document.getElementById("img-zoom");
   modal.style.display = "block";
   modalImg.src = src;
+  modalImg.onerror = () => {
+      console.warn(`Failed to load zoomed image: ${src}. Falling back to placeholder.`);
+      modalImg.src = EMPTY_IMAGE_URL;
+  };
 }
 
 function closeZoom() {
@@ -3635,10 +3712,21 @@ function loadPembukuanData() {
 // Panggil fungsi inisialisasi saat DOM siap
 document.addEventListener('DOMContentLoaded', () => {
   try {
+    // Listener untuk tombol Enter di login modal agar lebih cepat
+    const loginPassInput = document.getElementById('login-password');
+    if (loginPassInput) {
+      loginPassInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') handleLogin();
+      });
+    }
+
     // Memuat data dengan proteksi agar tidak menghentikan UI utama jika error
     if (typeof loadPembukuanData === 'function') loadPembukuanData();
     if (typeof initTheme === 'function') initTheme(); 
     if (typeof loadAndSyncSettings === 'function') loadAndSyncSettings();
+
+    // Periksa apakah ada sesi login yang tersimpan di browser
+    checkSavedSession();
   } catch (e) {
     console.error("Gagal memuat pengaturan awal:", e);
   }
@@ -4434,6 +4522,9 @@ function loadAndSyncSettings() {
             resepBahan = settings.recipes || JSON.parse(JSON.stringify(defaultResepBahan));
             profitShare = settings.profitShare || JSON.parse(JSON.stringify(defaultProfitShare));
 
+            adminPass = settings.adminPassword || 'admin123';
+            ownerPass = settings.ownerPassword || 'owner123';
+
             // --- AUTO CLEANUP RESEP (Perbaikan Nama Bahan di dalam Resep) ---
             let recipesChanged = false;
             const cleanRecipes = JSON.parse(JSON.stringify(resepBahan));
@@ -4523,6 +4614,8 @@ function loadAndSyncSettings() {
                 homeTexts: { ...defaultHomeTexts },
                 recipes: JSON.parse(JSON.stringify(defaultResepBahan)),
                 profitShare: JSON.parse(JSON.stringify(defaultProfitShare)),
+                adminPassword: 'admin123',
+                ownerPassword: 'owner123',
                 modalTerhutang: 0,
                 theme: { 
                     bgBody: '#222222',
@@ -4591,8 +4684,35 @@ function loadAndSyncSettings() {
         if (!isValidImageUrl(logoUrl) || logoUrl.includes('via.placeholder.com')) {
             logoUrl = EMPTY_IMAGE_URL;
         }
-        document.getElementById('logo-welcome').src = logoUrl;
-        document.getElementById('logo-header').src = logoUrl;
+
+        // Helper function untuk menangani mirror fallback (i.ibb.co -> simgbb.com)
+        const applyMirrorFallback = (el, originalUrl) => {
+            if (!el) return;
+            
+            let targetUrl = originalUrl;
+
+            // PROACTIVE PROXY: Langsung gunakan proxy untuk domain yang diketahui bermasalah SSL-nya (ImgBB)
+            // Ini mencegah browser mencoba URL asli yang rusak sehingga tidak muncul error merah di konsol.
+            if (originalUrl && originalUrl.includes("ibb.co")) {
+                targetUrl = `https://wsrv.nl/?url=${encodeURIComponent(originalUrl)}&default=${encodeURIComponent(EMPTY_IMAGE_URL)}`;
+            }
+
+            el.src = targetUrl;
+
+            el.onerror = function() {
+                // Jika bahkan proxy gagal, sembunyikan gambar agar tampilan tetap rapi
+                console.warn(`Final image load failed for: ${this.id}`);
+                if (this.parentElement && this.parentElement.classList.contains('loading')) {
+                    this.parentElement.classList.remove('loading');
+                }
+                this.style.opacity = "0";
+                this.src = EMPTY_IMAGE_URL;
+                this.onerror = null; // Mencegah loop tak terbatas
+            };
+        };
+
+        applyMirrorFallback(document.getElementById('logo-welcome'), logoUrl);
+        applyMirrorFallback(document.getElementById('logo-header'), logoUrl);
 
         // Update gambar produk dari URL di Firestore
         const productUrls = imgSettings.imageUrls ? imgSettings.imageUrls.products : {};
@@ -4608,7 +4728,7 @@ function loadAndSyncSettings() {
                     if (!isValidImageUrl(productUrl) || productUrl.includes('via.placeholder.com')) {
                         productUrl = EMPTY_IMAGE_URL;
                     }
-                    imgEl.src = productUrl;
+                    applyMirrorFallback(imgEl, productUrl);
                 }
             }
         });
@@ -4631,11 +4751,7 @@ function loadAndSyncSettings() {
                 imgEl.onload = function() {
                     if (this.parentElement) this.parentElement.classList.remove('loading');
                 };
-                imgEl.onerror = function() {
-                    if (this.parentElement) this.parentElement.classList.remove('loading');
-                };
-
-                imgEl.src = galleryUrl;
+                applyMirrorFallback(imgEl, galleryUrl);
             }
         }
 
@@ -4649,7 +4765,10 @@ function loadAndSyncSettings() {
                 sizeGuideUrl = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
             }
         }
-        document.getElementById('img-size-guide').src = sizeGuideUrl;
+        const sizeGuideEl = document.getElementById('img-size-guide');
+        if (sizeGuideEl) {
+            applyMirrorFallback(sizeGuideEl, sizeGuideUrl);
+        }
     }, error => {
         console.error("Error listening to settings/images:", error);
     });
@@ -4784,6 +4903,45 @@ async function resetModalTerhutang() {
             alert("Gagal mereset modal terhutang.");
         }
     }
+}
+
+async function terapkanPassword() {
+  const adminInput = document.getElementById('input-admin-password').value;
+  const ownerInput = document.getElementById('input-owner-password').value;
+
+  if (!adminInput && !ownerInput) {
+    alert("Silakan masukkan password baru.");
+    return;
+  }
+
+  const updates = {};
+  if (adminInput) updates.adminPassword = adminInput;
+  if (ownerInput) updates.ownerPassword = ownerInput;
+
+  try {
+    await db.collection('settings').doc('main').update(updates);
+    showToast("Password berhasil diperbarui!");
+    document.getElementById('input-admin-password').value = '';
+    document.getElementById('input-owner-password').value = '';
+  } catch (error) {
+    console.error("Error updating passwords:", error);
+    alert("Gagal menyimpan password.");
+  }
+}
+
+async function resetPassword() {
+  if (confirm("Reset password Admin & Owner ke default (admin123 / owner123)?")) {
+    try {
+      await db.collection('settings').doc('main').update({
+        adminPassword: 'admin123',
+        ownerPassword: 'owner123'
+      });
+      showToast("Password telah direset.");
+    } catch (error) {
+      console.error("Error resetting passwords:", error);
+      alert("Gagal mereset password.");
+    }
+  }
 }
 
 function loadModalTerhutang() {

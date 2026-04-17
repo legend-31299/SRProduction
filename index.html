@@ -5,11 +5,15 @@
   <title>SR PRODUCTION (SONGKOK EXCLUSIVE)</title>  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
 </head>
 <body>
   
   <!-- 1. Tampilan Awal (Welcome Screen) -->
   <div id="welcome-screen">
+    <!-- Tombol Login Pojok Kanan Atas -->
+    <button class="login-corner-btn" onclick="openLoginModal()" title="Login Staff">🔑</button>
+
     <div class="welcome-bg-shapes">
       <span></span><span></span><span></span><span></span><span></span>
       <span></span><span></span><span></span><span></span><span></span>
@@ -792,6 +796,11 @@
     </div>
 
     <div class="card" style="margin-top: 20px; text-align: left;">
+      <h4 style="margin-top: 0; color: #D4AF37;">🔐 Pengaturan Keamanan</h4>
+      <button onclick="bukaSubSetting('keamanan')" style="width: 100%; padding: 15px; background: #222; color: #D4AF37; border: 1px solid #D4AF37; border-radius: 8px; font-weight: bold; cursor: pointer;">🔐 Ganti Password</button>
+    </div>
+
+    <div class="card" style="margin-top: 20px; text-align: left;">
       <h4 style="margin-top: 0; color: #D4AF37;">🖼️ Pengaturan Gambar</h4>
       <button onclick="bukaSubSetting('gambar')" style="width: 100%; padding: 15px; background: #222; color: #D4AF37; border: 1px solid #D4AF37; border-radius: 8px; font-weight: bold; cursor: pointer;">🖼️ Gambar & Logo</button>
     </div>
@@ -1267,6 +1276,26 @@
         <button onclick="resetModalTerhutang()" style="margin-top: 10px; background: #b30000; color: white; width: 100%;">Reset Modal</button>
       </div>
     </div>
+
+    <div id="menu-setting-keamanan" style="display: none;">
+      <button onclick="kembaliKeSetting()" class="btn-kembali" style="margin-bottom: 20px;">⬅ Kembali</button>
+      
+      <div class="card" style="margin-top: 20px; text-align: left;">
+        <h3>🔐 Ganti Password Akses</h3>
+        <p style="font-size: 12px; color: #ccc;">Ubah password untuk login Admin dan Owner.</p>
+        
+        <div class="input-group">
+          <label>Password Admin:</label>
+          <input type="password" id="input-admin-password" class="input-form" placeholder="Password Admin Baru">
+        </div>
+        <div class="input-group">
+          <label>Password Owner:</label>
+          <input type="password" id="input-owner-password" class="input-form" placeholder="Password Owner Baru">
+        </div>
+        <button onclick="terapkanPassword()" style="margin-top: 15px; background: #D4AF37; color: #000; width: 100%; font-weight: bold; padding: 15px; border-radius: 8px; border: none; cursor: pointer;">Simpan Password</button>
+        <button onclick="resetPassword()" style="margin-top: 10px; background: #b30000; color: white; width: 100%; padding: 15px; border-radius: 8px; border: none; cursor: pointer;">Reset ke Default</button>
+      </div>
+    </div>
   </div>
 
   <!-- Halaman BEP & Profit -->
@@ -1284,12 +1313,13 @@
   <nav class="taskbar">
     <img id="logo-header" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Logo SR Production" class="logo">
     <ul class="menu">
-      <li><a id="nav-beranda" href="#" onclick="gantiHalaman('beranda')" class="active">🏠 Beranda</a></li>
-      <li><a id="nav-pesan" href="#" onclick="gantiHalaman('pesan')">📦 Pesan Sekarang</a></li>
-      <li><a id="nav-pembukuan" href="#" onclick="gantiHalaman('pembukuan')">📚 Pembukuan</a></li>
-      <li><a id="nav-laporan" href="#" onclick="gantiHalaman('laporan')">📊 Laporan</a></li>
-      <li><a id="nav-bep" href="#" onclick="gantiHalaman('bep')">📈 BEP & Profit</a></li>
-      <li><a id="nav-setting" href="#" onclick="gantiHalaman('setting')">⚙️ Setting</a></li>
+      <li id="menu-beranda"><a id="nav-beranda" href="#" onclick="gantiHalaman('beranda')" class="active">🏠 Beranda</a></li>
+      <li id="menu-pesan"><a id="nav-pesan" href="#" onclick="gantiHalaman('pesan')">📦 Pesan Sekarang</a></li>
+      <li id="menu-pembukuan" style="display: none;"><a id="nav-pembukuan" href="#" onclick="gantiHalaman('pembukuan')">📚 Pembukuan</a></li>
+      <li id="menu-laporan" style="display: none;"><a id="nav-laporan" href="#" onclick="gantiHalaman('laporan')">📊 Laporan</a></li>
+      <li id="menu-bep" style="display: none;"><a id="nav-bep" href="#" onclick="gantiHalaman('bep')">📈 BEP & Profit</a></li>
+      <li id="menu-setting" style="display: none;"><a id="nav-setting" href="#" onclick="gantiHalaman('setting')">⚙️ Setting</a></li>
+      <li id="menu-logout"><a href="#" onclick="handleLogout()">🚪 Keluar</a></li>
     </ul>
   </nav>
   </div>
@@ -1379,6 +1409,17 @@
         <div id="slip-bagihasil-content">
             <!-- Content will be rendered by JS -->
         </div>
+    </div>
+  </div>
+
+  <!-- Modal Login Admin/Owner -->
+  <div id="login-modal" class="modal-zoom">
+    <div class="modal-content" style="width: 90%; max-width: 350px; padding: 30px; background: #1e1e1e; text-align: center;">
+        <span class="close-zoom" onclick="closeLoginModal()">&times;</span>
+        <h3 style="margin-top: 0; color: var(--color-primary);">Login Staff</h3>
+        <p style="font-size: 12px; color: #ccc; margin-bottom: 20px;">Masukkan password untuk akses Admin atau Owner.</p>
+        <input type="password" id="login-password" placeholder="Password" class="input-form" style="text-align: center;">
+        <button class="checkout" onclick="handleLogin()" style="margin-top: 10px;">Masuk</button>
     </div>
   </div>
 
