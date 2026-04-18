@@ -882,6 +882,16 @@ body.sidebar-hidden .btn-toggle-sidebar {
     margin: 0 0 15px 0;
   }
 
+  .simple-footer {
+    text-align: left;
+  }
+  .footer-col {
+    min-width: 100%;
+  }
+  .social-links {
+    align-items: flex-start;
+  }
+
   /* Welcome Screen */
   #welcome-title {
     font-size: 1.8rem;
@@ -1299,6 +1309,74 @@ img[src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAA
     transition: background 0.5s ease;
 }
 
+.feature-item a {
+  transition: 0.3s;
+  display: inline-block;
+}
+
+/* Simple Footer Styling */
+.simple-footer {
+  background: var(--bg-sidebar);
+  padding: 40px 20px;
+  margin-top: 40px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.footer-col {
+  flex: 1;
+  min-width: 200px;
+}
+
+.footer-col h3 {
+  font-size: 14px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.footer-col p {
+  color: #ccc;
+  line-height: 1.6;
+  margin: 5px 0;
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.social-links a {
+  font-size: 14px;
+  color: #ccc;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: 0.3s;
+}
+
+.social-links svg {
+  width: 18px;
+  height: 18px;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  transform: translateX(5px);
+}
+
+.social-links a.insta:hover { color: #E1306C; }
+.social-links a.fb:hover { color: #1877F2; }
+.social-links a.tt:hover { color: #ffffff; }
+body.light-mode .social-links a.tt:hover { color: #000000; }
+
 /* --- POPULAR COLLECTION SLIDER --- */
 .gallery-slider-container {
   position: relative;
@@ -1582,6 +1660,8 @@ body.light-mode .product-options label {
 /* 7. Deskripsi Umum dalam Card & Container (Settings, Laporan, BEP dll yang pakai inline style #ccc) */
 body.light-mode .card p,
 body.light-mode .resep-produk-container p,
+body.light-mode .simple-footer p,
+body.light-mode .social-links a,
 body.light-mode #konversi-belanja-container p,
 body.light-mode #halaman-bep > p {
   color: #666 !important;

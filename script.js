@@ -132,6 +132,16 @@ const defaultWelcomeTexts = {
     subtitle: 'Pusat Songkok Exclusive'
 };
 
+const defaultFooterTexts = {
+    location: 'Pademonegoro Rt. 01 Rw. 01<br>Sukodono, Sidoarjo, Jawa Timur',
+    hours: 'Buka: 08.00 - 21.00 WIB',
+    waNumber: '6281235494130',
+    instaUrl: '#',
+    fbUrl: '#',
+    tiktokUrl: '#',
+    copyright: '2024 SR PRODUCTION.'
+};
+
 const defaultHomeTexts = {
   model_1: { title: "Songkok Nasional", desc: "Hitam polos elegan & nyaman." },
   model_2: { title: "Songkok AC", desc: "Dilengkapi ventilasi udara." },
@@ -193,6 +203,7 @@ let currentPrices = { ...defaultPrices };
 let currentCorePrices = { ...defaultCorePrices };
 let currentDescriptions = { ...defaultDescriptions };
 let currentHomeTexts = { ...defaultHomeTexts };
+let currentFooterTexts = { ...defaultFooterTexts };
 
 let resepBahan = {
   dasar: [],
@@ -288,16 +299,11 @@ function collectAndCheckout() {
             }
             bordirFile = fileInput.files[0].name;
 
-            // Create a promise to read the file
-            readerPromise = new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    bordirData = e.target.result;
-                    resolve();
-                };
-                reader.onerror = (err) => reject(err);
-                reader.readAsDataURL(fileInput.files[0]);
-            });
+            // Unggah gambar bordir ke ImgBB agar tidak melebihi batas ukuran dokumen Firestore (1MB)
+            showToast("Mengunggah gambar bordir...");
+            readerPromise = compressImage(fileInput.files[0], 800, 0.7)
+                .then(blob => uploadToImgBB(blob))
+                .then(url => { bordirData = url; });
         } else {
             bordir = 'Tidak';
         }
@@ -560,14 +566,13 @@ async function prosesCheckout() {
     
     let detailInfo = `<b>${item.nama}</b> (No.${item.size}, T:${item.height}cm, ${item.qty} pcs)`;
     if (item.tampuk) detailInfo += ` [Tampuk: ${item.tampuk}]`;
-    if (item.bludru) {
-        detailInfo += ` [Bludru: ${item.bludru}]`;
-    }
+    if (item.bludru) detailInfo += ` [Bludru: ${item.bludru}]`;
+
     if (item.bordir === 'Ya') {
-        detailInfo += ` [Bordir: Ya - ${item.bordirFile}]`;
-        if (item.bordirData) {
-             detailInfo += ` <br><span style='color:#D4AF37; cursor:pointer; text-decoration:underline;' onclick='zoomImage("${item.bordirData}")'>[Lihat Gambar]</span>`;
-        }
+      detailInfo += ` [Bordir: Ya - ${item.bordirFile || 'Logo'}]`;
+      if (item.bordirData) {
+        detailInfo += ` <br><span style="color:#D4AF37; cursor:pointer; text-decoration:underline; font-weight:bold;" onclick="zoomImage('${item.bordirData}')">[Lihat Gambar]</span>`;
+      }
     }
     itemsString += (i > 0 ? "<br>" : "") + detailInfo;
 
@@ -577,10 +582,8 @@ async function prosesCheckout() {
 
   const kode = 'ORD-' + Date.now().toString().slice(-6);
 
-  // Buat versi 'bersih' dari keranjang untuk disimpan, tanpa data gambar base64 yang besar
-  const cleanCart = cart.map(({ bordirData, ...rest }) => rest);
-   // Simpan ke Pembukuan
-  await simpanTransaksi(kode, nama, noHp, alamat, itemsString, totalQty, total, keterangan, metodePembayaran, cleanCart);
+  // Simpan transaksi ke Firebase. bordirData sekarang berisi URL, bukan base64, sehingga aman disimpan.
+  await simpanTransaksi(kode, nama, noHp, alamat, itemsString, totalQty, total, keterangan, metodePembayaran, cart);
 
   // Reset Keranjang setelah checkout
   cart = [];
@@ -1233,7 +1236,7 @@ async function simpanTransaksi(kode, nama, noHp, alamat, items, totalQty, hargaT
     nama: nama,
     noHp: noHp,
     alamat: alamat,
-    items: items.replace(/exclusif/gi, "Exclusive").replace(/bluduru|buluduru/gi, "Bludru"),
+    items: items, // Hapus replace global agar tidak merusak URL gambar di dalam HTML
     qty: totalQty,
     total: hargaTotal,
     ket: keterangan || '-',
@@ -3085,13 +3088,64 @@ function renderTeksBerandaSettingUI() {
   }
 }
 
+// --- FITUR FOOTER SETTING ---
+async function terapkanFooter() {
+  const newFooter = {
+    location: document.getElementById('input-footer-location').value || currentFooterTexts.location,
+    hours: document.getElementById('input-footer-hours').value || currentFooterTexts.hours,
+    waNumber: document.getElementById('input-footer-wa').value || currentFooterTexts.waNumber,
+    instaUrl: document.getElementById('input-footer-insta').value || currentFooterTexts.instaUrl,
+    fbUrl: document.getElementById('input-footer-fb').value || currentFooterTexts.fbUrl,
+    tiktokUrl: document.getElementById('input-footer-tt').value || currentFooterTexts.tiktokUrl,
+    copyright: document.getElementById('input-footer-copyright').value || currentFooterTexts.copyright
+  };
+
+  try {
+    await db.collection('settings').doc('main').update({ footer: newFooter });
+    showToast("Footer berhasil disimpan!");
+  } catch (error) {
+    console.error("Error updating footer: ", error);
+    alert("Gagal menyimpan footer.");
+  }
+}
+
+async function resetFooter() {
+  if (confirm("Kembalikan info footer ke default?")) {
+    try {
+      await db.collection('settings').doc('main').update({ footer: { ...defaultFooterTexts } });
+      showToast("Footer direset.");
+    } catch (error) {
+      console.error("Error resetting footer: ", error);
+      alert("Gagal mereset footer.");
+    }
+  }
+}
+
+function renderFooterSettingUI() {
+  const data = currentFooterTexts;
+  const fields = {
+    'location': 'input-footer-location',
+    'hours': 'input-footer-hours',
+    'waNumber': 'input-footer-wa',
+    'instaUrl': 'input-footer-insta',
+    'fbUrl': 'input-footer-fb',
+    'tiktokUrl': 'input-footer-tt',
+    'copyright': 'input-footer-copyright'
+  };
+
+  Object.keys(fields).forEach(key => {
+    const el = document.getElementById(fields[key]);
+    if (el) el.value = data[key];
+  });
+}
+
 // --- NAVIGASI SETTING ---
 
 function bukaSubSetting(id) {
   document.getElementById('menu-setting-utama').style.display = 'none';
   
   // Sembunyikan semua sub-menu
-  const subMenus = ['gambar', 'harga', 'biaya', 'resep', 'bagihasil', 'modal', 'teksberanda', 'tema', 'font', 'header', 'welcome', 'keamanan'];
+  const subMenus = ['gambar', 'harga', 'biaya', 'resep', 'bagihasil', 'modal', 'teksberanda', 'footer', 'tema', 'font', 'header', 'welcome', 'keamanan'];
   subMenus.forEach(menu => {
     const el = document.getElementById('menu-setting-' + menu);
     if (el) el.style.display = 'none';
@@ -3111,12 +3165,15 @@ function bukaSubSetting(id) {
   if (id === 'teksberanda') {
     renderTeksBerandaSettingUI();
   }
+  if (id === 'footer') {
+    renderFooterSettingUI();
+  }
 }
 
 function kembaliKeSetting() {
   document.getElementById('menu-setting-utama').style.display = 'block';
   
-  const subMenus = ['gambar', 'harga', 'biaya', 'resep', 'bagihasil', 'modal', 'teksberanda', 'tema', 'font', 'header', 'welcome', 'keamanan'];
+  const subMenus = ['gambar', 'harga', 'biaya', 'resep', 'bagihasil', 'modal', 'teksberanda', 'footer', 'tema', 'font', 'header', 'welcome', 'keamanan'];
   subMenus.forEach(menu => {
     const el = document.getElementById('menu-setting-' + menu);
     if (el) el.style.display = 'none';
@@ -3263,10 +3320,18 @@ async function resetWelcomeText() {
 function zoomImage(src) {
   const modal = document.getElementById("image-modal");
   const modalImg = document.getElementById("img-zoom");
+  if (!modal || !modalImg) return;
+
+  // Gunakan Proxy untuk menghindari pemblokiran ISP terhadap domain ImgBB
+  let targetUrl = src;
+  if (src && src.includes("ibb.co")) {
+      targetUrl = `https://wsrv.nl/?url=${encodeURIComponent(src)}&default=${encodeURIComponent(EMPTY_IMAGE_URL)}`;
+  }
+
   modal.style.display = "block";
-  modalImg.src = src;
+  modalImg.src = targetUrl;
   modalImg.onerror = () => {
-      console.warn(`Failed to load zoomed image: ${src}. Falling back to placeholder.`);
+      console.warn(`Gagal memuat gambar zoom: ${targetUrl}.`);
       modalImg.src = EMPTY_IMAGE_URL;
   };
 }
@@ -4519,6 +4584,7 @@ function loadAndSyncSettings() {
             extraCostBordir = costs.extraBordir || 20000;
             currentDescriptions = settings.descriptions || { ...defaultDescriptions };
             currentHomeTexts = settings.homeTexts || { ...defaultHomeTexts };
+            currentFooterTexts = settings.footer || { ...defaultFooterTexts };
             resepBahan = settings.recipes || JSON.parse(JSON.stringify(defaultResepBahan));
             profitShare = settings.profitShare || JSON.parse(JSON.stringify(defaultProfitShare));
 
@@ -4599,6 +4665,22 @@ function loadAndSyncSettings() {
                 document.getElementById('input-welcome-subtitle').value = welcomeTexts.subtitle || defaultWelcomeTexts.subtitle;
             }
 
+            // Update Footer UI
+            const footerLocEl = document.getElementById('footer-text-location');
+            if (footerLocEl) footerLocEl.innerHTML = currentFooterTexts.location;
+            const footerHoursEl = document.getElementById('footer-text-hours');
+            if (footerHoursEl) footerHoursEl.innerText = currentFooterTexts.hours;
+            const footerWaEl = document.getElementById('footer-link-wa');
+            if (footerWaEl) footerWaEl.href = `https://wa.me/${currentFooterTexts.waNumber}`;
+            const footerInstaEl = document.getElementById('footer-link-insta');
+            if (footerInstaEl) footerInstaEl.href = currentFooterTexts.instaUrl;
+            const footerFbEl = document.getElementById('footer-link-fb');
+            if (footerFbEl) footerFbEl.href = currentFooterTexts.fbUrl;
+            const footerTtEl = document.getElementById('footer-link-tt');
+            if (footerTtEl) footerTtEl.href = currentFooterTexts.tiktokUrl;
+            const footerCopyEl = document.getElementById('footer-text-copyright');
+            if (footerCopyEl) footerCopyEl.innerHTML = `&copy; ${currentFooterTexts.copyright}`;
+
             console.log("Settings loaded from Firebase.");
         } else {
             console.log("Initializing settings/main...");
@@ -4612,6 +4694,7 @@ function loadAndSyncSettings() {
                 },
                 descriptions: { ...defaultDescriptions },
                 homeTexts: { ...defaultHomeTexts },
+                footer: { ...defaultFooterTexts },
                 recipes: JSON.parse(JSON.stringify(defaultResepBahan)),
                 profitShare: JSON.parse(JSON.stringify(defaultProfitShare)),
                 adminPassword: 'admin123',
